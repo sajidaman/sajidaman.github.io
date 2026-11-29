@@ -98,7 +98,6 @@ export function ContactPage() {
               <a href="https://github.com/sajidaman" target="_blank" rel="noreferrer" aria-label="GitHub: sajidaman" className="inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
                 <Github className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">GitHub</span><span className="font-medium text-white">sajidaman</span></span>
               </a>
-              <a href="https://orcid.org/0009-0003-2656-5827?lang=en" target="_blank" rel="noreferrer" aria-label="ORCID profile" className="inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
                 <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#A6CE39] text-[9px] font-bold text-white">iD</span> <span className="flex flex-col"><span className="text-xs text-white/45">ORCID</span><span className="font-medium text-white">0009-0003-2656-5827</span></span>
               </a>
             </div>
