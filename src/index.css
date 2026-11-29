@@ -151,7 +151,11 @@ html.a11y-motion-2 *::before,
 html.a11y-motion-2 *::after {
   scroll-behavior: auto !important; animation: none !important; transition: none !important;
 }
-.portfolio-a11y-range { height: 1.25rem; accent-color: #8B0000; cursor: pointer; }
+.portfolio-a11y-range {
+  height: 1.25rem;
+  accent-color: #8B0000;
+  cursor: var(--a11y-cursor-pointer, pointer);
+}
 .portfolio-a11y-range:focus-visible { outline: 2px solid #A30000; outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   body, body * { cursor: var(--a11y-cursor-default, auto); }

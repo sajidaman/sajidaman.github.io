@@ -63,12 +63,11 @@ export function AccessibilityControls({ theme, onSetTheme }: Props) {
     root.style.setProperty('--a11y-focus-width', focusStrength + 'px');
     root.style.setProperty('--a11y-brightness', String(brightness / 100));
     root.style.setProperty('--a11y-contrast', String(contrast === 1 ? 1.12 : contrast === 2 ? 1.35 : 1));
-    const center = cursorSize / 2, ring = cursorSize * .32, dot = cursorSize * .14, stroke = Math.max(1, cursorSize * .045);
     const cursor = (pointer: boolean) => {
-      const svg = pointer
-        ? `<svg xmlns='http://www.w3.org/2000/svg' width='${cursorSize}px' height='${cursorSize}px' viewBox='0 0 ${cursorSize} ${cursorSize}'><circle cx='${center}' cy='${center}' r='${cursorSize * .11}' fill='#ffffff'/><circle cx='${center}' cy='${center}' r='${ring}' fill='none' stroke='#ffffff' stroke-width='${stroke * 1.2}'/></svg>`
-        : `<svg xmlns='http://www.w3.org/2000/svg' width='${cursorSize}px' height='${cursorSize}px' viewBox='0 0 ${cursorSize} ${cursorSize}'><circle cx='${center}' cy='${center}' r='${dot}' fill='#ffffff'/><circle cx='${center}' cy='${center}' r='${ring}' fill='none' stroke='#ffffff' stroke-width='${stroke}'/><path d='M${center} ${cursorSize*.04}v${cursorSize*.18}M${center} ${cursorSize*.78}v${cursorSize*.18}M${cursorSize*.04} ${center}h${cursorSize*.18}M${cursorSize*.78} ${center}h${cursorSize*.18}' stroke='#ffffff' stroke-width='${stroke}' stroke-linecap='round'/></svg>`;
-      return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${center} ${center}, ${pointer ? 'pointer' : 'auto'}`;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${cursorSize}px' height='${cursorSize}px' viewBox='0 0 32 32'><path d='M27 3.5C19.2 3.7 12.7 7.7 9.5 14.6l-4.1 1.2-1.8 5.3 5.4-1.7 1.2-4.1C17.1 12.1 21.1 5.6 21.3 3.5Z' fill='#fff' stroke='#111827' stroke-linejoin='round' stroke-width='1.8'/><circle cx='18.8' cy='9.3' r='2.2' fill='#38bdf8' stroke='#111827' stroke-width='1.4'/><path d='m9 19-2.2 5.2 5.2-2.2M12.1 22.8l-1.2 4.7 4.5-3.1' fill='#fb923c' stroke='#111827' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/></svg>`;
+      const hotspotX = cursorSize * (27 / 32);
+      const hotspotY = cursorSize * (3.5 / 32);
+      return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${hotspotX} ${hotspotY}, ${pointer ? 'pointer' : 'auto'}`;
     };
     root.style.setProperty('--a11y-cursor-default', cursor(false));
     root.style.setProperty('--a11y-cursor-pointer', cursor(true));
