@@ -13,7 +13,7 @@ export function Footer(_props: FooterProps) {
       <div className="mx-auto max-w-[1200px] px-6 py-10">
         <div className="flex flex-col gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="font-display text-sm font-semibold text-white">{PROFILE.name}</div>
+            <div className="footer-name font-display text-sm font-semibold">{PROFILE.name}</div>
           </div>
 
           <div>
