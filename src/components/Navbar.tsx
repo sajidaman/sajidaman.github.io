@@ -10,7 +10,7 @@ export function Navbar({ currentPage, onNavigate, theme, onToggleTheme, onOpenPd
  useEffect(()=>{const handle=(event:KeyboardEvent)=>{if(event.key==='Escape')setMobileOpen(false)};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle)},[]);
  const select=(page:PageId)=>{setMobileOpen(false);onNavigate(page)};
  const light=theme==='light';
- return <header className={`site-navbar sticky top-3 z-40 mx-auto w-[calc(100%-24px)] max-w-[1480px] rounded-full border shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-colors ${light?'border-black/10 bg-white/95 text-black':'border-white/15 bg-[#f8f8f8]/[0.97] text-black'}`}>
+ return <header className={`site-navbar sticky top-2 sm:top-3 z-40 mx-auto w-[calc(100%-16px)] sm:w-[calc(100%-24px)] max-w-[1480px] rounded-2xl sm:rounded-full border shadow backdrop-blur-xl transition-colors`}>
  <div className="mx-auto flex min-h-[58px] items-center justify-between gap-4 px-5 md:px-7">
  <a href="/" onClick={e=>{e.preventDefault();select('home')}} className="shrink-0 rounded-sm text-xl font-semibold tracking-tight text-black whitespace-nowrap focus-visible:ring-2 focus-visible:ring-black" style={{fontFamily:"'Oswald',sans-serif"}}>Sajid<span className="font-light"> Aman</span><span className="ml-1 text-neutral-400">/</span></a>
  <nav aria-label="Portfolio pages" className="hidden min-w-0 flex-1 items-center justify-center gap-x-5 overflow-x-auto py-2 text-[13px] font-medium text-neutral-800 xl:flex">
