@@ -4,7 +4,6 @@ import {
   ArchiveDetailModal,
   PhotoLightboxModal,
   ProjectDetailModal,
-  PublicationDetailModal,
 } from './components/Modals';
 import { Navbar } from './components/Navbar';
 import { AccessibilityControls } from './components/AccessibilityControls';
@@ -17,13 +16,11 @@ import { ExperiencePage } from './pages/ExperiencePage';
 import { FunPage } from './pages/FunPage';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
-import { PublicationPage } from './pages/PublicationPage';
 import type {
   ArchiveItem,
   PageId,
   PhotoFrame,
   ProjectItem,
-  PublicationItem,
 } from './types/portfolio';
 import {
   getPathForPage,
@@ -45,8 +42,6 @@ export default function App() {
     parsePageFromPath(window.location.hash || window.location.pathname)
   );
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [selectedPublication, setSelectedPublication] =
-    useState<PublicationItem | null>(null);
   const [selectedArchive, setSelectedArchive] = useState<ArchiveItem | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<PhotoFrame | null>(null);
   const [activePdf, setActivePdf] = useState<PdfDocument | null>(null);
@@ -106,7 +101,6 @@ export default function App() {
           <HomePage
             onNavigate={navigateTo}
             onSelectProject={setSelectedProject}
-            onSelectPublication={setSelectedPublication}
           />
         )}
         {currentPage === 'about' && <AboutPage onNavigate={navigateTo} />}
@@ -118,9 +112,6 @@ export default function App() {
         {currentPage === 'projects' && (
           <ProjectsPage onSelectProject={setSelectedProject} />
         )}
-        {currentPage === 'publication' && (
-          <PublicationPage onSelectPublication={setSelectedPublication} />
-        )}
         {currentPage === 'fun' && <FunPage onSelectPhoto={setSelectedPhoto} />}
         {currentPage === 'contact' && <ContactPage />}
       </main>
@@ -130,10 +121,6 @@ export default function App() {
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-      />
-      <PublicationDetailModal
-        publication={selectedPublication}
-        onClose={() => setSelectedPublication(null)}
       />
       <ArchiveDetailModal
         item={selectedArchive}

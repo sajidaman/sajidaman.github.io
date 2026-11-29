@@ -1,9 +1,8 @@
-import type { PageId, ProjectItem, PublicationItem } from '../types/portfolio';
+import type { PageId, ProjectItem } from '../types/portfolio';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
   onSelectProject: (project: ProjectItem) => void;
-  onSelectPublication: (publication: PublicationItem) => void;
 }
 
 const highlights: { title: string; tag: string; text: string; page: PageId }[] = [

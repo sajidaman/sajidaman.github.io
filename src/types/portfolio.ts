@@ -5,7 +5,6 @@ export type PageId =
   | 'awards'
   | 'archive'
   | 'projects'
-  | 'publication'
   | 'fun'
   | 'contact';
 

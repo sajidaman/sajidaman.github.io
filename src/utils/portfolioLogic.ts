@@ -52,12 +52,6 @@ export const PAGE_DEFINITIONS: NavItem[] = [
     description: 'Project and challenge participation.',
   },
   {
-    id: 'publication',
-    label: 'Writing',
-    path: '/publication',
-    description: 'Resume-listed writing and scientific presentation achievements.',
-  },
-  {
     id: 'fun',
     label: 'Fun',
     path: '/fun',
@@ -79,8 +73,6 @@ const PATH_TO_PAGE: Record<string, PageId> = {
   '/awards': 'awards',
   '/archive': 'archive',
   '/projects': 'projects',
-  '/publication': 'publication',
-  '/publications': 'publication',
   '/fun': 'fun',
   '/contact': 'contact',
   '/contact-me': 'contact',

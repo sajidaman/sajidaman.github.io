@@ -1,18 +1,9 @@
 import { useEffect, useState } from 'react';
 import {
-  Archive,
   ArrowUpRight,
-  BookOpen,
-  BriefcaseBusiness,
-  Camera,
-  FolderKanban,
-  House,
-  Mail,
   Menu,
   Moon,
   Sun,
-  Trophy,
-  UserRound,
   X,
 } from 'lucide-react';
 import type { PageId } from '../types/portfolio';
@@ -25,18 +16,6 @@ interface NavbarProps {
   onToggleTheme: () => void;
   onOpenPdf: () => void;
 }
-
-const icons: Record<PageId, typeof House> = {
-  home: House,
-  about: UserRound,
-  experience: BriefcaseBusiness,
-  awards: Trophy,
-  archive: Archive,
-  projects: FolderKanban,
-  publication: BookOpen,
-  fun: Camera,
-  contact: Mail,
-};
 
 export function Navbar({
   currentPage,
@@ -62,7 +41,6 @@ export function Navbar({
   };
 
   const renderPageLink = (page: (typeof PAGE_DEFINITIONS)[number]) => {
-    const Icon = icons[page.id];
     const active = currentPage === page.id;
 
     return (
@@ -74,12 +52,11 @@ export function Navbar({
           selectPage(page.id);
         }}
         aria-current={active ? 'page' : undefined}
-        className={`site-navbar__link relative inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-colors ${
+        className={`site-navbar__link relative inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-colors ${
           active ? 'site-navbar__link--active' : ''
         }`}
       >
-        <Icon className="h-4 w-4" aria-hidden="true" />
-        <span>{page.label}</span>
+        {page.label}
         {active && (
           <span
             aria-hidden="true"
@@ -103,13 +80,10 @@ export function Navbar({
             event.preventDefault();
             selectPage('home');
           }}
-          className="site-navbar__brand shrink-0 whitespace-nowrap rounded-sm text-xl font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2"
+          className="site-navbar__brand shrink-0 whitespace-nowrap rounded-sm text-xl font-semibold tracking-wide focus-visible:outline-none focus-visible:ring-2"
           style={{ fontFamily: "'Oswald', sans-serif" }}
         >
-          Sajid<span className="font-light"> Aman</span>
-          <span aria-hidden="true" className="site-navbar__brand-mark ml-1">
-            /
-          </span>
+          SAJID AMAN
         </a>
 
         <nav
@@ -168,7 +142,6 @@ export function Navbar({
         >
           <div className="grid gap-1">
             {PAGE_DEFINITIONS.map((page) => {
-              const Icon = icons[page.id];
               const active = currentPage === page.id;
 
               return (
@@ -180,11 +153,10 @@ export function Navbar({
                     selectPage(page.id);
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`site-navbar__mobile-link flex min-h-11 items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                  className={`site-navbar__mobile-link flex min-h-11 items-center rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                     active ? 'site-navbar__mobile-link--active' : ''
                   }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
                   {page.label}
                 </a>
               );
