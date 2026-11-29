@@ -1,3 +1,6 @@
-export function AwardsPage() {
-  return <section className="min-h-[70vh]" aria-label="Awards page content" />;
-}
+const items=[
+{title:'International Astronomy & Astrophysics Competition (IAAC)',text:'Competition preparation and participation in astronomy and astrophysics problem-solving.'},
+{title:'International Astronomy Research Collaboration / Olympiad activities',text:'Engagement with astronomy research, competitive learning, and scientific solution-writing.'},
+{title:'Olympiad & STEM competitions',text:'Participation and preparation across physics, astronomy, earth science, and computational STEM challenges.'}
+];
+export function AwardsPage(){return <section className="mx-auto max-w-5xl px-6 py-20 md:px-10" aria-label="Awards"><p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Recognition & competitions</p><h1 className="mt-4 text-4xl font-semibold md:text-5xl">Awards & competitions</h1><p className="mt-6 max-w-2xl leading-7 text-neutral-400">A growing record of competitive science, academic challenges, and participation. Entries are intentionally kept broad until verified award titles and placements are added.</p><div className="mt-12 space-y-6">{items.map((x,i)=><article key={x.title} className="border-t border-neutral-800 pt-6"><p className="font-mono text-xs text-neutral-500">0{i+1}</p><h2 className="mt-3 text-xl font-medium">{x.title}</h2><p className="mt-3 leading-7 text-neutral-400">{x.text}</p></article>)}</div></section>}
