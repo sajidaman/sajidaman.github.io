@@ -1,70 +1,35 @@
+import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import type { PageId } from '../types/portfolio';
-import { PAGE_DEFINITIONS } from '../utils/portfolioLogic';
 
 interface FooterProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
 }
 
-export function Footer({ currentPage, onNavigate }: FooterProps) {
-  const researchPages: PageId[] = ['home', 'about', 'experience', 'projects'];
-  const scholarlyPages: PageId[] = ['publication', 'awards', 'archive', 'fun', 'contact'];
-
-  const renderLinks = (ids: PageId[]) =>
-    ids.map((id) => {
-      const item = PAGE_DEFINITIONS.find((p) => p.id === id)!;
-      const active = currentPage === id;
-      return (
-        <li key={id}>
-          <a
-            href={item.path}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(id);
-            }}
-            className={`inline-block py-1 text-xs transition-colors ${
-              active
-                ? 'font-medium text-white underline underline-offset-4'
-                : 'text-[#86868B] hover:text-white'
-            }`}
-          >
-            {item.label}
-          </a>
-        </li>
-      );
-    });
-
+export function Footer(_props: FooterProps) {
   return (
-    <footer className="border-t border-white/10 bg-[#0A0A0B] text-[#86868B]">
-      <div className="mx-auto max-w-[1200px] px-6 py-14">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <div className="font-display text-sm font-semibold text-white">
-              {PROFILE.name}
-            </div>
-            <p className="mt-2 max-w-md text-xs leading-relaxed text-[#86868B]">
-              {PROFILE.school} · {PROFILE.classYear} · {PROFILE.location}. Independent research in computational acoustics, biomedical instrumentation, and applied mathematics.
-            </p>
-            <p className="mt-4 font-mono text-[11px] tabular-nums text-zinc-500">
-              ORCID {PROFILE.orcid}
-            </p>
+    <footer className="site-footer border-t border-white/20 bg-[#0b0d10] text-[#a1a1aa] shadow-[0_-10px_30px_rgba(0,0,0,0.16)]">
+      <div className="mx-auto max-w-[1200px] px-6 py-10">
+        <div className="flex flex-col gap-6 border-b border-white/10 pb-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="footer-name font-display text-sm font-semibold">{PROFILE.name}</div>
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold text-white">Portfolio</h2>
-            <ul className="mt-3 space-y-1">{renderLinks(researchPages)}</ul>
-          </div>
-
-          <div>
-            <h2 className="text-xs font-semibold text-white">Academic Record</h2>
-            <ul className="mt-3 space-y-1">{renderLinks(scholarlyPages)}</ul>
+            <h2 className="text-xs font-semibold text-white">Connect</h2>
+            <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <li><a href="https://www.linkedin.com/in/sajidaman01/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs transition-colors hover:text-white"><Linkedin size={14} /> LinkedIn</a></li>
+              <li><a href="https://www.instagram.com/seyfert/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs transition-colors hover:text-white"><Instagram size={14} /> Instagram</a></li>
+              <li><a href="https://github.com/sajidaman" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs transition-colors hover:text-white"><Github size={14} /> GitHub</a></li>
+              <li><a href="mailto:sajidaman01@outlook.com" className="inline-flex items-center gap-2 text-xs transition-colors hover:text-white"><Mail size={14} /> Email</a></li>
+            </ul>
           </div>
         </div>
 
         <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[11px] text-[#86868B] sm:flex-row sm:items-center">
-          <p>© 2026 {PROFILE.name}. Crafted in black, grey, and white.</p>
-          <p className="tabular-nums">9 Pages · Palo Alto, CA</p>
+          <p>© 2026 {PROFILE.name}.</p>
+          <p className="tabular-nums">Dhaka, Bangladesh</p>
         </div>
       </div>
     </footer>

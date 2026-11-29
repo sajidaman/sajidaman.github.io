@@ -1,278 +1,156 @@
-import { useState } from 'react';
-import { Check, Copy, Send } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
-import type { ContactFormValues } from '../types/portfolio';
-import { validateContactForm } from '../utils/portfolioLogic';
+import { useState, type FormEvent } from 'react';
+import { ArrowUpRight, CheckCircle2, Github, Instagram, Linkedin, LoaderCircle, Mail, Send } from 'lucide-react';
 
-const INITIAL_VALUES: ContactFormValues = {
-  name: '',
-  email: '',
-  topic: 'Research Collaboration',
-  message: '',
-};
+type SubmissionState = 'idle' | 'sending' | 'success' | 'error';
 
-const TOPICS = [
-  'Research Collaboration',
-  'Hardware & Open-Source Inquiry',
-  'Math Circle / Speaking',
-  'University & Admissions',
-  'General Note',
-];
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '');
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 export function ContactPage() {
-  const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
-  const [errors, setErrors] = useState<Partial<Record<keyof ContactFormValues, string>>>({});
-  const [submittedRecord, setSubmittedRecord] = useState<ContactFormValues | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [status, setStatus] = useState<SubmissionState>('idle');
+  const [feedback, setFeedback] = useState('');
 
-  const handleCopyEmail = async () => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(PROFILE.email);
-      }
-    } catch {
-      // Fallback visual confirmation
-    }
-    setCopiedEmail(true);
-    window.setTimeout(() => setCopiedEmail(false), 2000);
-  };
+  const configured = Boolean(supabaseUrl && supabaseAnonKey);
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const result = validateContactForm(values);
-    if (!result.valid) {
-      setErrors(result.errors);
+    setFeedback('');
+
+    // Quiet honeypot: ordinary visitors never see or fill this field.
+    if (website.trim()) {
+      setStatus('success');
+      setFeedback('Thanks for reaching out. Your message has been received.');
       return;
     }
-    setErrors({});
-    setSubmittedRecord(values);
+
+    if (!configured) {
+      setStatus('error');
+      setFeedback('The contact service is not configured yet. Please try again later.');
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const response = await fetch(`${supabaseUrl}/rest/v1/contact_messages`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: supabaseAnonKey!,
+          Authorization: `Bearer ${supabaseAnonKey}`,
+          Prefer: 'return=minimal',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          subject: subject.trim(),
+          message: message.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        const detail = await response.text();
+        console.error('Supabase contact submission failed:', response.status, detail);
+        throw new Error('The message could not be sent. Please try again or email me directly.');
+      }
+
+      setStatus('success');
+      setFeedback('Message sent successfully. Thank you for reaching out!');
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+    } catch (error) {
+      setStatus('error');
+      setFeedback(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
+    }
   };
 
-  const handleReset = () => {
-    setValues(INITIAL_VALUES);
-    setErrors({});
-    setSubmittedRecord(null);
-  };
+  const fieldClass = 'mt-2 w-full rounded-xl border border-white/15 bg-white/[0.035] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-white/50 focus:bg-white/[0.06]';
+  const labelClass = 'block text-xs font-medium tracking-wide text-white/65';
 
   return (
-    <div className="bg-black py-16 text-white md:py-20">
-      <div className="mx-auto max-w-[1200px] px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left Column — Academic Contact Details */}
-          <div className="lg:col-span-5">
-            <p className="text-xs font-medium text-[#86868B]">Correspondence</p>
-            <h1
-              className="mt-3 font-display text-3xl font-semibold tracking-[-0.015em] text-white sm:text-5xl"
-              style={{ textWrap: 'balance' }}
-            >
-              Contact me
-            </h1>
-            <p className="mt-4 text-sm leading-relaxed text-[#A1A1A6] sm:text-base">
-              Open to research mentorship discussions, hardware replication questions, preprint feedback, and STEM outreach collaborations.
-            </p>
+    <section className="contact-page mx-auto min-h-[70vh] w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24" aria-labelledby="contact-heading">
+      <div className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        <div>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-white/40">Get in touch</p>
+          <h1 id="contact-heading" className="max-w-lg text-4xl font-semibold tracking-tight text-white sm:text-5xl">Let’s start a conversation.</h1>
+          <p className="mt-6 max-w-md text-sm leading-7 text-white/55">
+            Have a question, an opportunity, a research idea, or simply want to connect? Send me a message and I’ll get back to you.
+          </p>
 
-            <div className="mt-8 space-y-4 border-t border-white/10 pt-8">
-              <div className="rounded-2xl border border-white/10 bg-[#141416] p-5">
-                <p className="text-xs text-[#86868B]">Direct Academic Email</p>
-                <div className="mt-1.5 flex items-center justify-between gap-3">
-                  <span className="truncate font-mono text-sm text-white">
-                    {PROFILE.email}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white hover:text-black whitespace-nowrap"
-                  >
-                    {copiedEmail ? (
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-[#141416] p-5">
-                <p className="text-xs text-[#86868B]">Scholarly Identifiers</p>
-                <dl className="mt-3 space-y-2 text-xs">
-                  <div className="flex items-center justify-between gap-4">
-                    <dt className="text-[#86868B]">ORCID</dt>
-                    <dd className="font-mono tabular-nums text-zinc-200">
-                      {PROFILE.orcid}
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4">
-                    <dt className="text-[#86868B]">GitHub</dt>
-                    <dd className="font-mono text-zinc-200">
-                      @{PROFILE.githubHandle}
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4">
-                    <dt className="text-[#86868B]">Location</dt>
-                    <dd className="text-zinc-200">{PROFILE.location}</dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column — Validated Inquiry Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-white/10 bg-[#141416] p-7 sm:p-9">
-              {submittedRecord ? (
-                <div className="space-y-5">
-                  <div className="inline-flex items-center gap-2 text-xs font-medium text-zinc-300">
-                    <Check className="h-4 w-4 text-white" aria-hidden="true" />
-                    <span>Message Prepared · Confirmation Ready</span>
-                  </div>
-                  <h2 className="font-display text-2xl font-semibold text-white">
-                    Thank you, {submittedRecord.name}.
-                  </h2>
-                  <p className="text-sm leading-relaxed text-[#A1A1A6]">
-                    Your inquiry regarding <span className="text-white">{submittedRecord.topic}</span> has been recorded for {submittedRecord.email}. I typically respond within two school days.
-                  </p>
-                  <div className="rounded-2xl border border-white/10 bg-black/60 p-4 text-xs leading-relaxed text-zinc-300">
-                    {submittedRecord.message}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="rounded-full bg-white px-5 py-2.5 text-xs font-medium text-black transition-colors hover:bg-zinc-200 whitespace-nowrap"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div>
-                    <h2 className="font-display text-xl font-semibold text-white">
-                      Send a Note
-                    </h2>
-                    <p className="mt-1 text-xs text-[#86868B]">
-                      All fields are required.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block text-xs font-medium text-zinc-300"
-                      >
-                        Full Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        value={values.name}
-                        onChange={(e) =>
-                          setValues((prev) => ({ ...prev, name: e.target.value }))
-                        }
-                        aria-invalid={Boolean(errors.name)}
-                        placeholder="Dr. Elena Rostova"
-                        className="mt-2 w-full rounded-xl border border-white/15 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-white focus:outline-none"
-                      />
-                      {errors.name && (
-                        <p role="alert" className="mt-1.5 text-xs text-zinc-300">
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="block text-xs font-medium text-zinc-300"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        value={values.email}
-                        onChange={(e) =>
-                          setValues((prev) => ({ ...prev, email: e.target.value }))
-                        }
-                        aria-invalid={Boolean(errors.email)}
-                        placeholder="name@institution.edu"
-                        className="mt-2 w-full rounded-xl border border-white/15 bg-black px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-white focus:outline-none"
-                      />
-                      {errors.email && (
-                        <p role="alert" className="mt-1.5 text-xs text-zinc-300">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-topic"
-                      className="block text-xs font-medium text-zinc-300"
-                    >
-                      Inquiry Topic
-                    </label>
-                    <select
-                      id="contact-topic"
-                      value={values.topic}
-                      onChange={(e) =>
-                        setValues((prev) => ({ ...prev, topic: e.target.value }))
-                      }
-                      aria-invalid={Boolean(errors.topic)}
-                      className="mt-2 w-full rounded-xl border border-white/15 bg-black px-4 py-2.5 text-sm text-white focus:border-white focus:outline-none"
-                    >
-                      {TOPICS.map((topic) => (
-                        <option key={topic} value={topic}>
-                          {topic}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.topic && (
-                      <p role="alert" className="mt-1.5 text-xs text-zinc-300">
-                        {errors.topic}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="block text-xs font-medium text-zinc-300"
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={5}
-                      value={values.message}
-                      onChange={(e) =>
-                        setValues((prev) => ({ ...prev, message: e.target.value }))
-                      }
-                      aria-invalid={Boolean(errors.message)}
-                      placeholder="Share details about your research inquiry, paper question, or collaboration..."
-                      className="mt-2 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-white focus:outline-none"
-                    />
-                    {errors.message && (
-                      <p role="alert" className="mt-1.5 text-xs text-zinc-300">
-                        {errors.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-medium text-black transition-colors hover:bg-zinc-200 whitespace-nowrap"
-                  >
-                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Send Message</span>
-                  </button>
-                </form>
-              )}
+          <div className="mt-10">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Connect</h2>
+            <div className="flex flex-wrap gap-3">
+              <a href="https://www.linkedin.com/in/sajidaman01/" target="_blank" rel="noreferrer" aria-label="LinkedIn: sajidaman01" className="inline-flex min-w-0 max-w-full items-center gap-3 rounded-xl border border-white/10 px-3 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white sm:px-4">
+                <Linkedin className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">LinkedIn</span><span className="font-medium text-white">sajidaman01</span></span>
+              </a>
+              <a href="https://www.instagram.com/seyfert/" target="_blank" rel="noreferrer" aria-label="Instagram: seyfert" className="inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
+                <Instagram className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">Instagram</span><span className="font-medium text-white">seyfert</span></span>
+              </a>
+              <a href="mailto:sajidaman01@outlook.com" aria-label="Email: sajidaman01@outlook.com" className="inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
+                <Mail className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">Mail</span><span className="break-all font-medium text-white">sajidaman01@outlook.com</span></span>
+              </a>
+              <a href="https://github.com/sajidaman" target="_blank" rel="noreferrer" aria-label="GitHub: sajidaman" className="inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
+                <Github className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">GitHub</span><span className="font-medium text-white">sajidaman</span></span>
+              </a>
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#A6CE39] text-[9px] font-bold text-white">iD</span> <span className="flex flex-col"><span className="text-xs text-white/45">ORCID</span><span className="font-medium text-white">0009-0003-2656-5827</span></span>
+              </a>
             </div>
           </div>
         </div>
+
+        <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-6 lg:p-8">
+          <div className="mb-7 flex items-center justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-semibold text-white">Send a message</h2>
+              <p className="mt-1 text-xs text-white/40">All fields are required.</p>
+            </div>
+            <Send className="h-5 w-5 text-white/45" />
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+              <label className={labelClass}>
+                Your name
+                <input className={fieldClass} name="name" autoComplete="name" required minLength={2} maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Jane Doe" />
+              </label>
+              <label className={labelClass}>
+                Email address
+                <input className={fieldClass} name="email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="jane@example.com" />
+              </label>
+            </div>
+            <label className={labelClass}>
+              Subject
+              <input className={fieldClass} name="subject" required minLength={3} maxLength={160} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="What would you like to discuss?" />
+            </label>
+            <label className={labelClass}>
+              Message
+              <textarea className={`${fieldClass} min-h-36 resize-y leading-6`} name="message" required minLength={10} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write your message here…" />
+              <span className="mt-1 block text-right text-[10px] text-white/30">{message.length}/5000</span>
+            </label>
+
+            <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+              <label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
+            </div>
+
+            <button type="submit" disabled={status === 'sending'} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-black transition hover:bg-white/90 disabled:cursor-wait disabled:opacity-60 sm:w-auto">
+              {status === 'sending' ? <><LoaderCircle className="h-4 w-4 animate-spin" />Sending…</> : <>Send message <ArrowUpRight className="h-4 w-4" /></>}
+            </button>
+
+            {feedback && (
+              <div role="status" aria-live="polite" className={`flex items-start gap-2 rounded-xl border px-4 py-3 text-xs leading-5 ${status === 'success' ? 'border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-200' : 'border-rose-400/20 bg-rose-400/[0.06] text-rose-200'}`}>
+                {status === 'success' && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />}
+                <span>{feedback}</span>
+              </div>
+            )}
+          </form>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
