@@ -35,7 +35,7 @@ export function Navbar({ currentPage, onNavigate, theme, onToggleTheme, onOpenPd
   const resumeButtonClass = `group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border px-5 py-2 text-xs font-semibold tracking-wide transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2 ${resumeButtonTheme}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-black/85 backdrop-blur-xl">
+    <header className="site-navbar sticky top-0 z-40 border-b border-white/20 bg-[#101114]/95 shadow-[0_8px_28px_rgba(0,0,0,0.28)] backdrop-blur-xl">
       <div className="mx-auto flex min-h-14 max-w-[1440px] items-center justify-between gap-5 px-5">
         <a
           href="/"
