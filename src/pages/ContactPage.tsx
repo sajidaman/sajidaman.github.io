@@ -71,34 +71,32 @@ export function ContactPage() {
   };
 
   const fieldClass = 'mt-2 w-full rounded-xl border border-white/15 bg-white/[0.035] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-white/50 focus:bg-white/[0.06]';
-  const labelClass = 'block text-xs font-medium tracking-wide text-white/65';
+  const labelClass = 'contact-page__field-label block text-xs font-medium tracking-wide text-white/65';
 
   return (
     <section className="contact-page mx-auto min-h-[70vh] w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24" aria-labelledby="contact-heading">
       <div className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-white/40">Get in touch</p>
-          <h1 id="contact-heading" className="max-w-lg text-4xl font-semibold tracking-tight text-white sm:text-5xl">Let’s start a conversation.</h1>
-          <p className="mt-6 max-w-md text-sm leading-7 text-white/55">
+          <p className="contact-page__text-subtle mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-white/40">Get in touch</p>
+          <h1 id="contact-heading" className="contact-page__text-primary max-w-lg text-4xl font-semibold tracking-tight text-white sm:text-5xl">Let’s start a conversation.</h1>
+          <p className="contact-page__text-muted mt-6 max-w-md text-sm leading-7 text-white/55">
             Have a question, an opportunity, a research idea, or simply want to connect? Send me a message and I’ll get back to you.
           </p>
 
           <div className="mt-10">
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Connect</h2>
+            <h2 className="contact-page__text-subtle mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Connect</h2>
             <div className="flex flex-wrap gap-3">
-              <a href="https://www.linkedin.com/in/sajidaman01/" target="_blank" rel="noreferrer" aria-label="LinkedIn: sajidaman01" className="inline-flex min-w-0 max-w-full items-center gap-3 rounded-xl border border-white/10 px-3 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white sm:px-4">
-                <Linkedin className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">LinkedIn</span><span className="font-medium text-white">sajidaman01</span></span>
+              <a href="https://www.linkedin.com/in/sajidaman01/" target="_blank" rel="noreferrer" aria-label="LinkedIn: sajidaman01" className="contact-page__social-link inline-flex min-w-0 max-w-full items-center gap-3 rounded-xl border border-white/10 px-3 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white sm:px-4">
+                <Linkedin className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">LinkedIn</span><span className="contact-page__text-primary font-medium text-white">sajidaman01</span></span>
               </a>
-              <a href="https://www.instagram.com/seyfert/" target="_blank" rel="noreferrer" aria-label="Instagram: seyfert" className="inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
-                <Instagram className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">Instagram</span><span className="font-medium text-white">seyfert</span></span>
+              <a href="https://www.instagram.com/seyfert/" target="_blank" rel="noreferrer" aria-label="Instagram: seyfert" className="contact-page__social-link inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
+                <Instagram className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">Instagram</span><span className="contact-page__text-primary font-medium text-white">seyfert</span></span>
               </a>
-              <a href="mailto:sajidaman01@outlook.com" aria-label="Email: sajidaman01@outlook.com" className="inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
-                <Mail className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">Mail</span><span className="break-all font-medium text-white">sajidaman01@outlook.com</span></span>
+              <a href="mailto:sajidaman01@outlook.com" aria-label="Email: sajidaman01@outlook.com" className="contact-page__social-link inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
+                <Mail className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">Mail</span><span className="contact-page__text-primary break-all font-medium text-white">sajidaman01@outlook.com</span></span>
               </a>
-              <a href="https://github.com/sajidaman" target="_blank" rel="noreferrer" aria-label="GitHub: sajidaman" className="inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
-                <Github className="h-4 w-4" /> <span className="flex flex-col"><span className="text-xs text-white/45">GitHub</span><span className="font-medium text-white">sajidaman</span></span>
-              </a>
-                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#A6CE39] text-[9px] font-bold text-white">iD</span> <span className="flex flex-col"><span className="text-xs text-white/45">ORCID</span><span className="font-medium text-white">0009-0003-2656-5827</span></span>
+              <a href="https://github.com/sajidaman" target="_blank" rel="noreferrer" aria-label="GitHub: sajidaman" className="contact-page__social-link inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
+                <Github className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">GitHub</span><span className="contact-page__text-primary font-medium text-white">sajidaman</span></span>
               </a>
             </div>
           </div>
@@ -107,10 +105,10 @@ export function ContactPage() {
         <div className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-6 lg:p-8">
           <div className="mb-7 flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-semibold text-white">Send a message</h2>
-              <p className="mt-1 text-xs text-white/40">All fields are required.</p>
+              <h2 className="contact-page__text-primary text-lg font-semibold text-white">Send a message</h2>
+              <p className="contact-page__text-subtle mt-1 text-xs text-white/40">All fields are required.</p>
             </div>
-            <Send className="h-5 w-5 text-white/45" />
+            <Send className="contact-page__text-subtle h-5 w-5 text-white/45" />
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -131,7 +129,7 @@ export function ContactPage() {
             <label className={labelClass}>
               Message
               <textarea className={`${fieldClass} min-h-36 resize-y leading-6`} name="message" required minLength={10} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write your message here…" />
-              <span className="mt-1 block text-right text-[10px] text-white/30">{message.length}/5000</span>
+              <span className="contact-page__text-subtle mt-1 block text-right text-[10px] text-white/30">{message.length}/5000</span>
             </label>
 
             <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">

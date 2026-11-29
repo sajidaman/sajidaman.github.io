@@ -1,9 +1,36 @@
 import type { ProjectItem } from '../types/portfolio';
-interface ProjectsPageProps { onSelectProject: (project: ProjectItem) => void; }
-const projects=[
-{title:'MoS₂ FETs under electron irradiation',tag:'Materials · Instrumentation',text:'Proposed experimental study of irradiation-induced threshold-voltage shifts and carrier-mobility degradation in MoS₂-based field-effect transistors, combining electrical characterization with Raman and XPS analysis.'},
-{title:'JNI-SQP · Quantum machine learning for asteroid selection',tag:'Astrophysics · Quantum ML',text:'Research concept exploring quantum machine-learning methods for asteroid classification and resource-selection analysis using spectral data, with classical baselines for comparison.'},
-{title:'Sferavis',tag:'Space data · Software',text:'Collaborative NASA Space Apps Challenge project, developing a web-based experience around space science and data exploration.'},
-{title:'Science & olympiad handouts',tag:'Physics · Education',text:'Collaborative learning resources and solution-focused handouts for competitive physics, emphasizing mechanics, thermodynamics, and mathematical reasoning.'}
-];
-export function ProjectsPage(_props:ProjectsPageProps){return <section className="mx-auto max-w-6xl px-6 py-20 md:px-10" aria-label="Projects"><p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Selected work & research ideas</p><h1 className="mt-4 text-4xl font-semibold md:text-5xl">Projects</h1><p className="mt-6 max-w-2xl leading-7 text-neutral-400">Research concepts, collaborative projects, and scientific explorations. Proposed and ongoing work is identified as such.</p><div className="mt-12 grid gap-5 md:grid-cols-2">{projects.map((p,i)=><article key={p.title} className="border border-neutral-800 p-6 md:p-8 hover:border-neutral-500"><p className="font-mono text-xs text-neutral-500">0{i+1} · {p.tag}</p><h2 className="mt-5 text-2xl font-medium">{p.title}</h2><p className="mt-4 leading-7 text-neutral-400">{p.text}</p></article>)}</div></section>}
+
+interface ProjectsPageProps {
+  onSelectProject: (project: ProjectItem) => void;
+}
+
+export function ProjectsPage(_props: ProjectsPageProps) {
+  return (
+    <section
+      className="mx-auto min-h-[70vh] max-w-6xl px-6 py-20 md:px-10"
+      aria-labelledby="projects-heading"
+    >
+      <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
+        Space science
+      </p>
+      <h1 id="projects-heading" className="mt-4 text-4xl font-semibold md:text-5xl">
+        Projects & participation
+      </h1>
+      <p className="mt-6 max-w-2xl leading-7 text-neutral-400">
+        A resume-based selection of project and challenge participation. Details
+        are limited to what is listed on my resume.
+      </p>
+
+      <article className="mt-12 rounded-2xl border border-white/15 bg-white/[0.03] p-6 md:p-8">
+        <p className="font-mono text-xs text-neutral-500">
+          2026 · NASA Space Apps Challenge
+        </p>
+        <h2 className="mt-5 text-2xl font-medium">PlanetX & SPHEREx</h2>
+        <p className="mt-4 max-w-3xl leading-7 text-neutral-400">
+          Participant in the 2026 NASA Space Apps Challenge. My resume lists
+          PlanetX and SPHEREx in connection with this participation.
+        </p>
+      </article>
+    </section>
+  );
+}

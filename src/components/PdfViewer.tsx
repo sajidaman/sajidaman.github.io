@@ -159,7 +159,7 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
           textLayer.style.height = `${viewport.height}px`;
           const context = canvas.getContext('2d');
           if (context) {
-            const task = pdfPage.render({ canvasContext: context, viewport, transform: dpr === 1 ? undefined : [dpr, 0, 0, dpr, 0, 0] });
+            const task = pdfPage.render({ canvas, canvasContext: context, viewport, transform: dpr === 1 ? undefined : [dpr, 0, 0, dpr, 0, 0] });
             renderTaskRef.current.push(task);
             await task.promise;
           }
@@ -190,7 +190,7 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
             thumb.width = Math.ceil(thumbViewport.width);
             thumb.height = Math.ceil(thumbViewport.height);
             const thumbContext = thumb.getContext('2d');
-            if (thumbContext) await pdfPage.render({ canvasContext: thumbContext, viewport: thumbViewport }).promise;
+            if (thumbContext) await pdfPage.render({ canvas: thumb, canvasContext: thumbContext, viewport: thumbViewport }).promise;
           }
         } catch (reason) {
           if (!(reason instanceof Error && reason.name === 'RenderingCancelledException')) console.error(reason);

@@ -56,7 +56,7 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   location: string;
-  period: string;
+  period?: string;
   category: Exclude<ExperienceCategory, 'All'>;
   summary: string;
   highlights: string[];
@@ -71,7 +71,7 @@ export type AwardTier =
 
 export interface AwardItem {
   id: string;
-  year: string;
+  year?: string;
   title: string;
   organization: string;
   tier: Exclude<AwardTier, 'All'>;
