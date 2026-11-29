@@ -8,6 +8,7 @@ import {
   formatBibtexCitation,
   getPathForPage,
   parsePageFromPath,
+  PAGE_DEFINITIONS,
   stepGameOfLife,
   validateContactForm,
 } from './portfolioLogic';
@@ -18,23 +19,32 @@ import type {
   PublicationItem,
 } from '../types/portfolio';
 
-test('parsePageFromPath resolves all 8 portfolio routes cleanly', () => {
+test('parsePageFromPath resolves all 9 portfolio routes cleanly', () => {
   assert.equal(parsePageFromPath('/'), 'home');
   assert.equal(parsePageFromPath('/about'), 'about');
   assert.equal(parsePageFromPath('/experience/'), 'experience');
   assert.equal(parsePageFromPath('/awards'), 'awards');
+  assert.equal(parsePageFromPath('/publication'), 'publication');
   assert.equal(parsePageFromPath('/archive'), 'archive');
   assert.equal(parsePageFromPath('/projects'), 'projects');
   assert.equal(parsePageFromPath('/fun'), 'fun');
   assert.equal(parsePageFromPath('/contact'), 'contact');
   assert.equal(parsePageFromPath('/contact-me'), 'contact');
-  assert.equal(parsePageFromPath('/publication'), 'home');
   assert.equal(parsePageFromPath('/unknown-path'), 'home');
 });
 
 test('getPathForPage returns canonical paths', () => {
   assert.equal(getPathForPage('home'), '/');
+  assert.equal(getPathForPage('publication'), '/publication');
   assert.equal(getPathForPage('contact'), '/contact');
+});
+
+test('Publication follows Awards in the page navigation', () => {
+  const awardsIndex = PAGE_DEFINITIONS.findIndex((page) => page.id === 'awards');
+  const publicationIndex = PAGE_DEFINITIONS.findIndex(
+    (page) => page.id === 'publication',
+  );
+  assert.equal(publicationIndex, awardsIndex + 1);
 });
 
 test('filterProjects filters by category accurately', () => {

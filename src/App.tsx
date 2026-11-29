@@ -16,6 +16,7 @@ import { ExperiencePage } from './pages/ExperiencePage';
 import { FunPage } from './pages/FunPage';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { PublicationPage } from './pages/PublicationPage';
 import type {
   ArchiveItem,
   PageId,
@@ -106,6 +107,7 @@ export default function App() {
         {currentPage === 'about' && <AboutPage onNavigate={navigateTo} />}
         {currentPage === 'experience' && <ExperiencePage />}
         {currentPage === 'awards' && <AwardsPage />}
+        {currentPage === 'publication' && <PublicationPage />}
         {currentPage === 'archive' && (
           <ArchivePage onSelectArchive={setSelectedArchive} />
         )}
@@ -116,7 +118,7 @@ export default function App() {
         {currentPage === 'contact' && <ContactPage />}
       </main>
 
-      <Footer currentPage={currentPage} onNavigate={navigateTo} />
+      <Footer />
 
       <ProjectDetailModal
         project={selectedProject}
