@@ -16,7 +16,7 @@ export function ProjectsPage(_props: ProjectsPageProps) {
 
       <article className="mt-12 rounded-2xl border border-white/15 bg-white/[0.03] p-6 md:p-8">
         <p className="font-mono text-xs text-neutral-500">
-          2026 <span className="ml-4">Astronomy</span>
+          2026 <span className="ml-4">Observational Astronomy</span>
         </p>
         <h2 className="mt-5 text-2xl font-medium">Sferavis</h2>
         <p className="mt-4 max-w-3xl leading-7 text-neutral-400">
