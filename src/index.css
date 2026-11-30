@@ -934,3 +934,48 @@ html[data-theme="light"] ::selection {
   color: #ffffff;
   -webkit-text-fill-color: #ffffff;
 }
+
+/* Site-wide light-mode typography: normalize dark-theme utility colors that
+   otherwise become too pale or low-contrast on the light background. */
+html[data-theme="light"] [class*="text-gray-"],
+html[data-theme="light"] [class*="text-zinc-"],
+html[data-theme="light"] [class*="text-neutral-"],
+html[data-theme="light"] [class*="text-slate-"],
+html[data-theme="light"] [class*="text-stone-"] {
+  color: #454d58 !important;
+  -webkit-text-fill-color: #454d58;
+}
+html[data-theme="light"] [class*="text-white/"],
+html[data-theme="light"] [class*="text-[#F5F5F7"],
+html[data-theme="light"] [class*="text-[#E5E5E7"],
+html[data-theme="light"] [class*="text-[#D1D1D6"] {
+  color: #343a43 !important;
+  -webkit-text-fill-color: #343a43;
+}
+html[data-theme="light"] [class*="text-gray-900"],
+html[data-theme="light"] [class*="text-zinc-900"],
+html[data-theme="light"] [class*="text-neutral-900"],
+html[data-theme="light"] [class*="text-slate-900"],
+html[data-theme="light"] [class*="text-stone-900"],
+html[data-theme="light"] [class*="text-gray-800"],
+html[data-theme="light"] [class*="text-zinc-800"],
+html[data-theme="light"] [class*="text-neutral-800"],
+html[data-theme="light"] [class*="text-slate-800"],
+html[data-theme="light"] [class*="text-stone-800"] {
+  color: #17191d !important;
+  -webkit-text-fill-color: #17191d;
+}
+html[data-theme="light"] main {
+  color: #202329;
+}
+html[data-theme="light"] main :where(p, li, dd, dt, blockquote, figcaption, small) {
+  text-shadow: none;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #737b86 !important;
+  opacity: 1;
+}
+html[data-theme="light"] :where(a, button):not([data-resume-cta="true"]) {
+  text-decoration-color: currentColor;
+}
