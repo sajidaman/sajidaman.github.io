@@ -10,28 +10,28 @@ export function AwardsPage() {
         Achievements
       </h1>
 
-      <div className="mt-12 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-12">
         {AWARDS.map((award) => (
-          <article
+          <li
             key={award.id}
-            className="rounded-2xl border border-white/15 bg-white/[0.03] p-5 sm:p-6"
+            className="border-b border-white/15 py-6 first:border-t"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <p className="font-mono text-[11px] uppercase tracking-wide text-neutral-500">
                 {award.year ?? award.tier}
               </p>
-              <span className="shrink-0 rounded-full border border-white/15 px-2.5 py-1 text-[10px] text-neutral-400">
+              <span className="font-mono text-[10px] uppercase tracking-wide text-neutral-500">
                 {award.recognition}
               </span>
             </div>
-            <h2 className="mt-4 text-lg font-medium leading-snug">{award.title}</h2>
-            <p className="mt-2 text-sm text-neutral-400">{award.organization}</p>
-            <p className="mt-4 text-sm leading-6 text-neutral-400">
+            <h2 className="mt-3 text-lg font-medium leading-snug">{award.title}</h2>
+            <p className="mt-1 text-sm text-neutral-400">{award.organization}</p>
+            <p className="mt-3 text-sm leading-6 text-neutral-400">
               {award.details}
             </p>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
