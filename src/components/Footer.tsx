@@ -4,15 +4,15 @@ import { PROFILE } from '../data/portfolioData';
 export function Footer() {
   return (
     <footer className="border-t border-white/20 bg-[#0b0d10] text-[#a1a1aa] shadow-[0_-10px_30px_rgba(0,0,0,0.16)]">
-      <div className="mx-auto max-w-[1200px] px-6 py-3">
-        <div className="flex flex-col gap-2 border-b border-white/10 pb-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto max-w-[1200px] px-6 py-[18px]">
+        <div className="flex flex-col gap-3 border-b border-white/10 pb-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="font-display text-sm font-semibold text-white">
             {PROFILE.name}
           </div>
 
           <div>
             <h2 className="text-xs font-semibold text-white">Connect</h2>
-            <ul className="mt-1 flex flex-wrap items-center gap-2">
+            <ul className="mt-1.5 flex flex-wrap items-center gap-2">
               <li>
                 <a
                   href="https://www.linkedin.com/in/sajidaman01/"
@@ -81,14 +81,14 @@ export function Footer() {
             </ul>
             <a
               href="/news"
-              className="mt-1 inline-block text-xs text-[#a1a1aa] transition-colors hover:text-white"
+              className="mt-1.5 inline-block text-xs text-[#a1a1aa] transition-colors hover:text-white"
             >
               All news ↗
             </a>
           </div>
         </div>
 
-        <div className="mt-2 flex flex-col items-start justify-between gap-2 text-[11px] text-[#86868B] sm:flex-row sm:items-center">
+        <div className="mt-3 flex flex-col items-start justify-between gap-2 text-[11px] text-[#86868B] sm:flex-row sm:items-center">
           <p>© 2026 {PROFILE.name}.</p>
           <p className="tabular-nums">{PROFILE.location}</p>
         </div>
