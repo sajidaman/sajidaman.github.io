@@ -35,7 +35,7 @@ export const PAGE_DEFINITIONS: NavItem[] = [
   },
   {
     id: 'awards',
-    label: 'Awards',
+    label: 'Achievements',
     path: '/awards',
     description: 'Academic, astronomy, writing, debate, and science achievements.',
   },
