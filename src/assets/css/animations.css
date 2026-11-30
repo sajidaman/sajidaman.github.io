@@ -1,0 +1,32 @@
+/* Global animation utilities */
+
+/* Page load fade‑in for the whole body */
+body {
+  opacity: 0;
+  animation: pageFadeIn 0.8s forwards ease-out;
+}
+@keyframes pageFadeIn {
+  to { opacity: 1; }
+}
+
+/* Hover / focus effects for interactive elements */
+a, button, .interactive {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+a:hover, button:hover, .interactive:hover {
+  transform: scale(1.05);
+}
+a:active, button:active, .interactive:active {
+  transform: scale(0.97);
+}
+
+/* Simple fade‑up used by AOS as fallback */
+[data-aos="fade-up"] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+[data-aos="fade-up"].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}

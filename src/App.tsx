@@ -48,6 +48,14 @@ export default function App() {
   const [activeMedia, setActiveMedia] = useState<MediaDocument | null>(null);
 
   useEffect(() => {
+    // Initialize AOS for scroll animations
+    if (typeof AOS !== 'undefined') {
+      AOS.init({
+        duration: 600,
+        once: true,
+        easing: 'ease-out',
+      });
+    }
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     try {
@@ -103,7 +111,7 @@ export default function App() {
         onOpenPdf={() => setActivePdf({ title: 'Resume', url: '/resume.pdf' })}
       />
 
-      <main className="flex-1" data-page={currentPage}>
+      <main className="flex-1" data-page={currentPage} data-aos="fade-up">
         {currentPage === 'home' && (
           <HomePage
             onNavigate={navigateTo}
