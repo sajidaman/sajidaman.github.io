@@ -237,7 +237,7 @@ export function ContactPage() {
               <label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
             </div>
 
-            <button type="submit" disabled={status === 'sending'} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-black transition hover:bg-white/90 disabled:cursor-wait disabled:opacity-60 sm:w-auto">
+            <button type="submit" disabled={status === 'sending'} className="contact-page__submit-button inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-black transition hover:bg-white/90 disabled:cursor-wait disabled:opacity-60 sm:w-auto">
               {status === 'sending' ? <><LoaderCircle className="h-4 w-4 animate-spin" />Sending…</> : <>Send message <ArrowUpRight className="h-4 w-4" /></>}
             </button>
 
