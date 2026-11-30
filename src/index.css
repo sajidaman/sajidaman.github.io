@@ -1052,3 +1052,26 @@ html[data-theme="light"] .contact-page button[type="submit"] * {
   -webkit-text-fill-color: #ffffff !important;
   stroke: #ffffff !important;
 }
+
+/* Explicit contrast for the two primary actions in the light theme. */
+html[data-theme="light"] .site-navbar .site-navbar__resume,
+html[data-theme="light"] .site-navbar .site-navbar__resume:hover,
+html[data-theme="light"] .site-navbar .site-navbar__resume:focus-visible,
+html[data-theme="light"] .contact-page .contact-page__submit-button,
+html[data-theme="light"] .contact-page .contact-page__submit-button:hover,
+html[data-theme="light"] .contact-page .contact-page__submit-button:focus-visible {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #111111 !important;
+}
+html[data-theme="light"] .site-navbar .site-navbar__resume *,
+html[data-theme="light"] .contact-page .contact-page__submit-button * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+html[data-theme="light"] .site-navbar .site-navbar__resume:hover,
+html[data-theme="light"] .contact-page .contact-page__submit-button:hover {
+  background-color: #303030 !important;
+}
