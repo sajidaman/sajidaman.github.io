@@ -40,7 +40,7 @@ export function FunPage({ onOpenLocalFile }: FunPageProps) {
               aria-hidden="true"
               className="h-5 w-5 object-contain"
             />
-            Notion
+            Notion Page
           </a>
         </div>
       </article>
