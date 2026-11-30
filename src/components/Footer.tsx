@@ -5,13 +5,19 @@ export function Footer() {
   return (
     <footer className="border-t border-white/20 bg-[#0b0d10] text-[#a1a1aa] shadow-[0_-10px_30px_rgba(0,0,0,0.16)]">
       <div className="mx-auto max-w-[1200px] px-6 py-[19.2px]">
-        <div className="flex flex-col gap-[12.8px] border-b border-white/10 pb-[12.8px] sm:flex-row sm:items-center sm:justify-between">
-          <div className="font-display text-sm font-semibold text-white">
+        <div className="grid grid-cols-1 items-center justify-items-center gap-[12.8px] border-b border-white/10 pb-[12.8px] text-center sm:grid-cols-[1fr_auto_1fr] sm:justify-items-stretch sm:text-left">
+          <div className="font-display text-sm font-semibold text-white sm:justify-self-start">
             {PROFILE.name}
           </div>
 
-          <div>
-            <h2 className="text-xs font-semibold text-white">Connect</h2>
+          <a
+            href="/news"
+            className="text-xs text-[#a1a1aa] transition-colors hover:text-white sm:justify-self-center"
+          >
+            All news ↗
+          </a>
+
+          <div className="sm:justify-self-end">
             <ul className="mt-[6.4px] flex flex-wrap items-center gap-2">
               <li>
                 <a
@@ -20,9 +26,9 @@ export function Footer() {
                   rel="noreferrer"
                   aria-label="LinkedIn"
                   title="LinkedIn"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <Linkedin size={18} aria-hidden="true" />
+                  <Linkedin size={20} aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -34,7 +40,7 @@ export function Footer() {
                   title="Instagram"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <Instagram size={18} aria-hidden="true" />
+                  <Instagram size={20} aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -46,7 +52,7 @@ export function Footer() {
                   title="GitHub"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <Github size={18} aria-hidden="true" />
+                  <Github size={20} aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -56,7 +62,7 @@ export function Footer() {
                   title="Email"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <Mail size={18} aria-hidden="true" />
+                  <Mail size={20} aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -70,7 +76,7 @@ export function Footer() {
                 >
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-[18px] w-[18px]"
+                    className="h-5 w-5"
                     fill="currentColor"
                     aria-hidden="true"
                   >
@@ -79,12 +85,6 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <a
-              href="/news"
-              className="mt-[6.4px] inline-block text-xs text-[#a1a1aa] transition-colors hover:text-white"
-            >
-              All news ↗
-            </a>
           </div>
         </div>
 
