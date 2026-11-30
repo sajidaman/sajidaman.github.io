@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useState as useReactState } from 'react';
 import {
   ArrowUpRight,
   Menu,
@@ -26,7 +25,15 @@ export function Navbar({
   onOpenPdf,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const light = theme === 'light';
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 40);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -70,11 +77,13 @@ export function Navbar({
 
   return (
     <header
-      className={`site-navbar sticky top-2 z-40 mx-auto w-[calc(100%-16px)] max-w-[1480px] rounded-2xl border shadow backdrop-blur-xl transition-colors sm:top-3 sm:w-[calc(100%-24px)] ${
+      className={`site-navbar sticky top-2 z-40 mx-auto w-[calc(100%-16px)] max-w-[1480px] rounded-2xl border shadow backdrop-blur-xl transition-all duration-300 ease-out sm:top-3 sm:w-[calc(100%-24px)] ${
+        isScrolled ? 'site-navbar--scrolled lg:w-fit lg:max-w-[calc(100vw-32px)]' : ''
+      } ${
         mobileOpen ? 'sm:rounded-2xl' : 'sm:rounded-full'
       }`}
     >
-      <div className="mx-auto flex min-h-[58px] items-center justify-between gap-3 px-4 sm:px-5 lg:px-7">
+      <div className="site-navbar__content mx-auto flex min-h-[58px] items-center justify-between gap-3 px-4 sm:px-5 lg:px-7">
         <a
           href="/"
           onClick={(event) => {

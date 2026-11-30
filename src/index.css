@@ -757,6 +757,53 @@ html[data-theme="light"] .site-navbar {
   border-color: #d5dae1;
   box-shadow: 0 8px 26px rgba(20, 28, 40, 0.10);
 }
+.site-navbar {
+  transition:
+    width 260ms ease,
+    max-width 260ms ease,
+    top 260ms ease,
+    border-radius 260ms ease,
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+}
+.site-navbar--scrolled {
+  top: 12px;
+}
+.site-navbar__content {
+  transition: min-height 260ms ease, padding 260ms ease;
+}
+.site-navbar--scrolled .site-navbar__content {
+  min-height: 52px;
+}
+.site-navbar--scrolled .site-navbar__brand {
+  font-size: 1.05rem;
+}
+.site-navbar--scrolled .site-navbar__links {
+  gap: 0.125rem;
+}
+.site-navbar--scrolled .site-navbar__link {
+  min-height: 2.25rem;
+  padding-inline: 0.5rem;
+}
+.site-navbar--scrolled .site-navbar__resume {
+  padding-inline: 0.875rem;
+}
+@media (min-width: 1024px) {
+  .site-navbar--scrolled {
+    width: fit-content;
+    max-width: calc(100vw - 32px);
+  }
+}
+html[data-theme="dark"] .site-navbar.site-navbar--scrolled {
+  background: rgba(16, 17, 20, 0.84);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+}
+html[data-theme="light"] .site-navbar.site-navbar--scrolled {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(25, 32, 42, 0.16);
+  box-shadow: 0 12px 36px rgba(20, 28, 40, 0.16);
+}
 html[data-theme="dark"] .site-navbar .site-navbar__brand,
 html[data-theme="dark"] .site-navbar .site-navbar__menu,
 html[data-theme="dark"] .site-navbar .site-navbar__theme-toggle {
