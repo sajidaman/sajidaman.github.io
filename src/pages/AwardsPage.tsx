@@ -6,16 +6,9 @@ export function AwardsPage() {
       className="mx-auto max-w-5xl px-6 py-20 md:px-10"
       aria-labelledby="awards-heading"
     >
-      <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-        Recognition & competitions
-      </p>
       <h1 id="awards-heading" className="mt-4 text-4xl font-semibold md:text-5xl">
-        Awards & competitions
+        Achievements
       </h1>
-      <p className="mt-6 max-w-2xl leading-7 text-neutral-400">
-        Selected academic, astronomy, writing, debate, and science achievements
-        listed on my resume.
-      </p>
 
       <div className="mt-12 grid gap-4 sm:grid-cols-2">
         {AWARDS.map((award) => (
