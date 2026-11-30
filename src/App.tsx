@@ -66,6 +66,12 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    if (!activeMedia?.url.startsWith('blob:')) return;
+    const objectUrl = activeMedia.url;
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [activeMedia]);
+
+  useEffect(() => {
     const handleLocationChange = () => {
       const path = window.location.hash || window.location.pathname;
       const page = parsePageFromPath(path);
@@ -130,21 +136,12 @@ export default function App() {
         )}
         {currentPage === 'fun' && (
           <FunPage
-            onSelectPhoto={(photo) =>
+            onOpenLocalFile={(file, type) =>
               setActiveMedia({
-                type: 'image',
-                title: photo.title,
-                url: photo.image,
-                alt: photo.alt,
-                description: `${photo.location} · ${photo.year}`,
-              })
-            }
-            onSelectVideo={() =>
-              setActiveMedia({
-                type: 'video',
-                title: 'Space video',
-                url: '/space.mp4',
-                description: 'Portfolio video',
+                type,
+                title: file.name,
+                url: URL.createObjectURL(file),
+                description: 'Opened from your device',
               })
             }
           />
