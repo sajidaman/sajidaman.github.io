@@ -16,12 +16,13 @@ export function ProjectsPage(_props: ProjectsPageProps) {
 
       <article className="mt-12 rounded-2xl border border-white/15 bg-white/[0.03] p-6 md:p-8">
         <p className="font-mono text-xs text-neutral-500">
-          2026 · NASA Space Apps Challenge
+          2026 <span className="ml-4">Astronomy</span>
         </p>
-        <h2 className="mt-5 text-2xl font-medium">PlanetX & SPHEREx</h2>
+        <h2 className="mt-5 text-2xl font-medium">Sferavis</h2>
         <p className="mt-4 max-w-3xl leading-7 text-neutral-400">
-          Participant in the 2026 NASA Space Apps Challenge. My resume lists
-          PlanetX and SPHEREx in connection with this participation.
+          An interactive astronomy platform that visualizes and analyzes NASA
+          SPHEREx mission data, combining AI-driven analysis, object detection,
+          and a sky atlas to explore the universe in infrared.
         </p>
       </article>
     </section>
