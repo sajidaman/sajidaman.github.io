@@ -1026,3 +1026,11 @@ html[data-theme="light"] textarea::placeholder {
 html[data-theme="light"] :where(a, button):not([data-resume-cta="true"]) {
   text-decoration-color: currentColor;
 }
+
+/* Light-mode text selection: solid black highlight with white selected text. */
+html[data-theme="light"] ::selection,
+html[data-theme="light"] ::-moz-selection {
+  background: #000000 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
