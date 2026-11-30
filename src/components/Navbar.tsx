@@ -122,6 +122,7 @@ export function Navbar({
             type="button"
             onClick={onOpenPdf}
             className="site-navbar__resume hidden min-h-10 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 lg:inline-flex"
+            style={light ? { backgroundColor: '#111111', color: '#ffffff', WebkitTextFillColor: '#ffffff', borderColor: '#111111' } : undefined}
           >
             Resume
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
