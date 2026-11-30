@@ -10,16 +10,9 @@ export function ProjectsPage(_props: ProjectsPageProps) {
       className="mx-auto min-h-[70vh] max-w-6xl px-6 py-20 md:px-10"
       aria-labelledby="projects-heading"
     >
-      <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-        Space science
-      </p>
       <h1 id="projects-heading" className="mt-4 text-4xl font-semibold md:text-5xl">
-        Projects & participation
+        Projects
       </h1>
-      <p className="mt-6 max-w-2xl leading-7 text-neutral-400">
-        A resume-based selection of project and challenge participation. Details
-        are limited to what is listed on my resume.
-      </p>
 
       <article className="mt-12 rounded-2xl border border-white/15 bg-white/[0.03] p-6 md:p-8">
         <p className="font-mono text-xs text-neutral-500">
