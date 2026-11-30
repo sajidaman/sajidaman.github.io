@@ -19,12 +19,13 @@ import type {
   PublicationItem,
 } from '../types/portfolio';
 
-test('parsePageFromPath resolves all 9 portfolio routes cleanly', () => {
+test('parsePageFromPath resolves all portfolio routes cleanly', () => {
   assert.equal(parsePageFromPath('/'), 'home');
   assert.equal(parsePageFromPath('/about'), 'about');
   assert.equal(parsePageFromPath('/experience/'), 'experience');
   assert.equal(parsePageFromPath('/awards'), 'awards');
   assert.equal(parsePageFromPath('/publication'), 'publication');
+  assert.equal(parsePageFromPath('/news'), 'news');
   assert.equal(parsePageFromPath('/archive'), 'archive');
   assert.equal(parsePageFromPath('/projects'), 'projects');
   assert.equal(parsePageFromPath('/fun'), 'fun');
@@ -36,7 +37,12 @@ test('parsePageFromPath resolves all 9 portfolio routes cleanly', () => {
 test('getPathForPage returns canonical paths', () => {
   assert.equal(getPathForPage('home'), '/');
   assert.equal(getPathForPage('publication'), '/publication');
+  assert.equal(getPathForPage('news'), '/news');
   assert.equal(getPathForPage('contact'), '/contact');
+});
+
+test('News is routed but intentionally excluded from navbar definitions', () => {
+  assert.equal(PAGE_DEFINITIONS.some((page) => page.id === 'news'), false);
 });
 
 test('Publication follows Awards in the page navigation', () => {

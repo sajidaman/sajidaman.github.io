@@ -15,6 +15,7 @@ import { ContactPage } from './pages/ContactPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { FunPage } from './pages/FunPage';
 import { HomePage } from './pages/HomePage';
+import { NewsPage } from './pages/NewsPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { PublicationPage } from './pages/PublicationPage';
 import type {
@@ -59,8 +60,14 @@ export default function App() {
 
   useEffect(() => {
     const handleLocationChange = () => {
-      setCurrentPage(parsePageFromPath(window.location.hash || window.location.pathname));
+      const path = window.location.hash || window.location.pathname;
+      const page = parsePageFromPath(path);
+      if (window.location.hash.startsWith('#/')) {
+        window.history.replaceState(null, '', getPathForPage(page));
+      }
+      setCurrentPage(page);
     };
+    handleLocationChange();
     window.addEventListener('popstate', handleLocationChange);
     window.addEventListener('hashchange', handleLocationChange);
     return () => {
@@ -74,13 +81,13 @@ export default function App() {
     document.title =
       currentPage === 'home'
         ? 'Sajid Aman — Academic Portfolio'
-        : `${pageMeta?.label ?? 'Portfolio'} · Sajid Aman`;
+        : `${pageMeta?.label ?? (currentPage === 'news' ? 'News' : 'Portfolio')} · Sajid Aman`;
   }, [currentPage]);
 
   const navigateTo = (page: PageId) => {
     const targetPath = getPathForPage(page);
-    if (window.location.hash !== `#${targetPath}`) {
-      window.location.hash = targetPath;
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
     }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -101,9 +108,9 @@ export default function App() {
         {currentPage === 'home' && (
           <HomePage
             onNavigate={navigateTo}
-            onSelectProject={setSelectedProject}
           />
         )}
+        {currentPage === 'news' && <NewsPage />}
         {currentPage === 'about' && <AboutPage onNavigate={navigateTo} />}
         {currentPage === 'experience' && <ExperiencePage />}
         {currentPage === 'awards' && <AwardsPage />}

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, Github, Instagram, Linkedin, LoaderCircle, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2, Copy, Github, Instagram, Linkedin, LoaderCircle, Mail, Send } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 type SubmissionState = 'idle' | 'sending' | 'success' | 'error';
 
@@ -14,8 +15,42 @@ export function ContactPage() {
   const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<SubmissionState>('idle');
   const [feedback, setFeedback] = useState('');
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState('');
 
   const configured = Boolean(supabaseUrl && supabaseAnonKey);
+
+  const handleCopy = async (label: string, value: string) => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    } catch {
+      const copyInput = document.createElement('textarea');
+      copyInput.value = value;
+      copyInput.setAttribute('readonly', '');
+      copyInput.style.position = 'fixed';
+      copyInput.style.opacity = '0';
+      try {
+        document.body.appendChild(copyInput);
+        copyInput.select();
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        copyInput.remove();
+      }
+    }
+
+    if (!copied) {
+      setCopyError(`Could not copy ${label.toLowerCase()}. Select the text to copy it.`);
+      return;
+    }
+
+    setCopiedField(label);
+    setCopyError('');
+    window.setTimeout(() => setCopiedField(null), 2000);
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -89,16 +124,82 @@ export function ContactPage() {
               <a href="https://www.linkedin.com/in/sajidaman01/" target="_blank" rel="noreferrer" aria-label="LinkedIn: sajidaman01" className="contact-page__social-link inline-flex min-w-0 max-w-full items-center gap-3 rounded-xl border border-white/10 px-3 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white sm:px-4">
                 <Linkedin className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">LinkedIn</span><span className="contact-page__text-primary font-medium text-white">sajidaman01</span></span>
               </a>
-              <a href="https://www.instagram.com/seyfert/" target="_blank" rel="noreferrer" aria-label="Instagram: seyfert" className="contact-page__social-link inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
-                <Instagram className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">Instagram</span><span className="contact-page__text-primary font-medium text-white">seyfert</span></span>
-              </a>
-              <a href="mailto:sajidaman01@outlook.com" aria-label="Email: sajidaman01@outlook.com" className="contact-page__social-link inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
-                <Mail className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">Mail</span><span className="contact-page__text-primary break-all font-medium text-white">sajidaman01@outlook.com</span></span>
+              <a href="https://www.instagram.com/seyfe4t/" target="_blank" rel="noreferrer" aria-label="Instagram: seyfe4t" className="contact-page__social-link inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
+                <Instagram className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">Instagram</span><span className="contact-page__text-primary font-medium text-white">seyfe4t</span></span>
               </a>
               <a href="https://github.com/sajidaman" target="_blank" rel="noreferrer" aria-label="GitHub: sajidaman" className="contact-page__social-link inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
                 <Github className="h-4 w-4" /> <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">GitHub</span><span className="contact-page__text-primary font-medium text-white">sajidaman</span></span>
               </a>
+              <a href="https://x.com/seyfe4t" target="_blank" rel="noreferrer" aria-label="X: seyfe4t" className="contact-page__social-link inline-flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/35 hover:bg-white/[0.05] hover:text-white">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
+                  <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.4L5.58 22H2.45l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.28 3.9H5.42L17.8 20Z" />
+                </svg>
+                <span className="flex flex-col"><span className="contact-page__social-label text-xs text-white/45">X</span><span className="contact-page__text-primary font-medium text-white">seyfe4t</span></span>
+              </a>
             </div>
+            <div className="mt-5 grid max-w-md gap-4">
+              {[
+                {
+                  label: 'Email',
+                  value: PROFILE.email,
+                  href: `mailto:${PROFILE.email}`,
+                  id: 'contact-copy-email',
+                },
+                {
+                  label: 'ORCID',
+                  value: PROFILE.orcid,
+                  href: `https://orcid.org/${PROFILE.orcid}`,
+                  id: 'contact-copy-orcid',
+                },
+              ].map(({ label, value, href, id }) => (
+                <div key={id}>
+                  <p
+                    id={`${id}-label`}
+                    className="contact-page__field-label mb-1.5 block text-xs font-medium tracking-wide text-white/65"
+                  >
+                    {label}
+                  </p>
+                  <div className="flex overflow-hidden rounded-xl border border-white/15 bg-white/[0.035]">
+                    {label === 'ORCID' ? (
+                      <span
+                        id={id}
+                        aria-labelledby={`${id}-label`}
+                        className="contact-page__copy-input min-w-0 flex-1 select-text truncate px-3 py-3 font-mono text-xs text-white"
+                      >
+                        {value}
+                      </span>
+                    ) : (
+                      <a
+                        id={id}
+                        href={href}
+                        aria-labelledby={`${id}-label`}
+                        className="contact-page__copy-input min-w-0 flex-1 truncate border-0 bg-transparent px-3 py-3 font-mono text-xs text-white outline-none focus-visible:underline"
+                      >
+                        {value}
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void handleCopy(label, value)}
+                      aria-label={copiedField === label ? `${label} copied` : `Copy ${label}`}
+                      title={copiedField === label ? 'Copied' : `Copy ${label}`}
+                      className="contact-page__copy-button inline-flex h-11 w-11 shrink-0 items-center justify-center border-l border-white/15 text-white/70 transition-colors hover:bg-white/[0.08] hover:text-white focus-visible:outline-none"
+                    >
+                      {copiedField === label ? (
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {copyError && (
+              <p className="contact-page__copy-error mt-2 text-xs text-rose-300" role="status">
+                {copyError}
+              </p>
+            )}
           </div>
         </div>
 

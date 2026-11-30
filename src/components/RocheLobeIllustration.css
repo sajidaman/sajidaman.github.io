@@ -1,0 +1,80 @@
+.roche-illustration {
+  --roche-surface: #0c0f13;
+  --roche-border: #292e36;
+  --roche-caption: #9da6b2;
+  --roche-label: #d3dae2;
+  --roche-orbit: #687584;
+  --roche-lobe: #bcc7d4;
+  --roche-lobe-fill: rgba(170, 190, 210, 0.035);
+  --roche-donor-core: #fff1c8;
+  --roche-donor: #f5b765;
+  --roche-donor-edge: #d87842;
+  --roche-companion-core: #ffffff;
+  --roche-companion: #9fc7f5;
+  --roche-disk: #ef9b62;
+  --roche-stream: #ffc078;
+  border-color: var(--roche-border);
+  color: var(--roche-label);
+}
+
+.roche-illustration__surface { background: var(--roche-surface); }
+.roche-illustration__caption {
+  border-color: var(--roche-border);
+  color: var(--roche-caption);
+}
+.roche-illustration__orbit {
+  stroke: var(--roche-orbit);
+  opacity: 0.55;
+}
+.roche-illustration__lobe {
+  fill: var(--roche-lobe-fill);
+  stroke: var(--roche-lobe);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 5;
+  opacity: 0.68;
+}
+.roche-illustration__glow { fill: var(--roche-donor); opacity: 0.28; }
+.roche-illustration__highlight { stroke: #fff8e6; opacity: 0.72; }
+.roche-illustration__disk { stroke: var(--roche-disk); opacity: 0.86; }
+.roche-illustration__disk-inner { stroke: var(--roche-companion); opacity: 0.82; }
+.roche-illustration__stream {
+  stroke: var(--roche-stream);
+  stroke-dasharray: 2 7;
+  animation: roche-flow 1.2s linear infinite;
+}
+.roche-illustration__particle,
+.roche-illustration__l1-point { fill: var(--roche-stream); }
+.roche-illustration__label {
+  fill: var(--roche-label);
+  font: 10px var(--font-mono);
+  letter-spacing: 1.2px;
+}
+
+@keyframes roche-flow {
+  to { stroke-dashoffset: -18; }
+}
+
+html[data-theme="light"] .roche-illustration {
+  --roche-surface: #f0f3f6;
+  --roche-border: #d8dee6;
+  --roche-caption: #5e6875;
+  --roche-label: #45515f;
+  --roche-orbit: #8391a0;
+  --roche-lobe: #667789;
+  --roche-lobe-fill: rgba(100, 120, 140, 0.06);
+  --roche-donor-core: #fff7da;
+  --roche-donor: #e6a14f;
+  --roche-donor-edge: #c86c37;
+  --roche-companion-core: #ffffff;
+  --roche-companion: #6393c9;
+  --roche-disk: #dc7f43;
+  --roche-stream: #bd602d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roche-illustration__stream { animation: none; }
+  .roche-illustration__particle { display: none; }
+}
+
+html.a11y-motion-1 .roche-illustration__particle,
+html.a11y-motion-2 .roche-illustration__particle { display: none; }

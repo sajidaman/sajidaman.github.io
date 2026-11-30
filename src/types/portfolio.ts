@@ -4,6 +4,7 @@ export type PageId =
   | 'experience'
   | 'awards'
   | 'publication'
+  | 'news'
   | 'archive'
   | 'projects'
   | 'fun'
@@ -14,6 +15,12 @@ export interface NavItem {
   label: string;
   path: string;
   description: string;
+}
+
+export interface NewsItem {
+  date: string;
+  category: string;
+  title: string;
 }
 
 export type ProjectCategory =

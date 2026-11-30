@@ -79,6 +79,7 @@ const PATH_TO_PAGE: Record<string, PageId> = {
   '/awards': 'awards',
   '/publication': 'publication',
   '/publications': 'publication',
+  '/news': 'news',
   '/archive': 'archive',
   '/projects': 'projects',
   '/fun': 'fun',
@@ -87,7 +88,7 @@ const PATH_TO_PAGE: Record<string, PageId> = {
 };
 
 export function isValidPageId(value: string): value is PageId {
-  return PAGE_DEFINITIONS.some((item) => item.id === value);
+  return value === 'news' || PAGE_DEFINITIONS.some((item) => item.id === value);
 }
 
 export function parsePageFromPath(pathname: string): PageId {
@@ -98,6 +99,7 @@ export function parsePageFromPath(pathname: string): PageId {
 }
 
 export function getPathForPage(pageId: PageId): string {
+  if (pageId === 'news') return '/news';
   const match = PAGE_DEFINITIONS.find((item) => item.id === pageId);
   return match ? match.path : '/';
 }

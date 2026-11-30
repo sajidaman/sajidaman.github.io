@@ -12,25 +12,29 @@ export function Footer() {
 
           <div>
             <h2 className="text-xs font-semibold text-white">Connect</h2>
-            <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <ul className="mt-3 flex flex-wrap items-center gap-3">
               <li>
                 <a
                   href="https://www.linkedin.com/in/sajidaman01/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-xs transition-colors hover:text-white"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <Linkedin size={14} /> LinkedIn
+                  <Linkedin size={22} aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/seyfert/"
+                  href="https://www.instagram.com/seyfe4t/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-xs transition-colors hover:text-white"
+                  aria-label="Instagram"
+                  title="Instagram"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <Instagram size={14} /> Instagram
+                  <Instagram size={22} aria-hidden="true" />
                 </a>
               </li>
               <li>
@@ -38,20 +42,49 @@ export function Footer() {
                   href="https://github.com/sajidaman"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-xs transition-colors hover:text-white"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <Github size={14} /> GitHub
+                  <Github size={22} aria-hidden="true" />
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:sajidaman01@outlook.com"
-                  className="inline-flex items-center gap-2 text-xs transition-colors hover:text-white"
+                  aria-label="Email"
+                  title="Email"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <Mail size={14} /> Email
+                  <Mail size={22} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://x.com/seyfe4t"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="X"
+                  title="X"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:bg-white/[0.06] hover:text-white"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-[22px] w-[22px]"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.4L5.58 22H2.45l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.28 3.9H5.42L17.8 20Z" />
+                  </svg>
                 </a>
               </li>
             </ul>
+            <a
+              href="/news"
+              className="mt-4 inline-block text-xs text-[#a1a1aa] transition-colors hover:text-white"
+            >
+              All news ↗
+            </a>
           </div>
         </div>
 
