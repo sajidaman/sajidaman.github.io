@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import {
-  ChevronLeft, ChevronRight, Download, FileText, Maximize2, Minimize2,
+  ChevronLeft, ChevronRight, Download, FileText, Maximize2, Minimize2, Moon, Sun,
   Minus, Plus, Printer, RotateCw, Search, SidebarClose, SidebarOpen, X,
   Highlighter, Underline, Strikethrough, StickyNote, BookOpen, Trash2,
 } from 'lucide-react';
@@ -17,6 +17,8 @@ export interface PdfDocument {
 }
 interface PdfViewerProps {
   document: PdfDocument | null;
+  theme: 'dark' | 'light';
+  onSetTheme: (theme: 'dark' | 'light') => void;
   onClose: () => void;
 }
 type MarkKind = 'highlight' | 'underline' | 'strike' | 'note';
@@ -49,9 +51,11 @@ const colors = [
   { name: 'Pink', value: '#ffb4d2' },
 ];
 
-export function PdfViewer({ document, onClose }: PdfViewerProps) {
+export function PdfViewer({ document, theme, onSetTheme, onClose }: PdfViewerProps) {
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
   const [page, setPage] = useState(1);
+  const [pageInput, setPageInput] = useState('1');
+  const [renderError, setRenderError] = useState('');
   const [pageCount, setPageCount] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [rotation, setRotation] = useState(0);
@@ -90,6 +94,7 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
     let loaded: PDFDocumentProxy | null = null;
     setPdf(null);
     setPage(1);
+    setPageInput('1');
     setPageCount(0);
     setZoom(1);
     setRotation(0);
@@ -132,6 +137,7 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
   useEffect(() => {
     if (!pdf) return;
     let cancelled = false;
+    setRenderError('');
     renderTaskRef.current.forEach((task) => task.cancel());
     renderTaskRef.current = [];
     const renderPages = async () => {
@@ -193,7 +199,9 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
             if (thumbContext) await pdfPage.render({ canvas: thumb, canvasContext: thumbContext, viewport: thumbViewport }).promise;
           }
         } catch (reason) {
-          if (!(reason instanceof Error && reason.name === 'RenderingCancelledException')) console.error(reason);
+          if (!(reason instanceof Error && reason.name === 'RenderingCancelledException') && !cancelled) {
+            setRenderError(reason instanceof Error ? reason.message : 'A PDF page could not be rendered.');
+          }
         }
       }
     };
@@ -203,6 +211,22 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
       renderTaskRef.current.forEach((task) => task.cancel());
     };
   }, [pdf, zoom, rotation, fitWidth, sidebar]);
+
+  useEffect(() => {
+    setPageInput(String(page));
+  }, [page]);
+
+  useEffect(() => {
+    const beforePrint = () => window.document.body.classList.add('pdf-printing');
+    const afterPrint = () => window.document.body.classList.remove('pdf-printing');
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', beforePrint);
+      window.removeEventListener('afterprint', afterPrint);
+      window.document.body.classList.remove('pdf-printing');
+    };
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -359,13 +383,16 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
   const toolButton = 'inline-flex h-9 min-w-9 items-center justify-center gap-2 rounded-lg px-2 text-sm text-white/75 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-30';
 
   return (
-    <section ref={rootRef} className="pdf-viewer fixed inset-0 z-[10000] flex flex-col bg-[#181818] text-white" role="dialog" aria-modal="true" aria-label={`${document.title} PDF viewer`}>
+    <section ref={rootRef} data-theme={theme} className="pdf-viewer fixed inset-0 z-[10000] flex flex-col" role="dialog" aria-modal="true" aria-label={`${document.title} PDF viewer`}>
       <header className="flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#202020] px-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <FileText className="h-5 w-5 shrink-0 text-white/65" />
           <div className="min-w-0"><h2 className="truncate text-sm font-semibold">{document.title}</h2><p className="text-[10px] tracking-wide text-white/40">PDF DOCUMENT</p></div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
+          <button type="button" className={toolButton} onClick={() => onSetTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch viewer to ${theme === 'dark' ? 'light' : 'dark'} theme`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
           <button type="button" className={toolButton} onClick={() => setActivePanel(activePanel === 'notes' ? null : 'notes')} title="Annotations and notes"><StickyNote className="h-4 w-4" /><span className="hidden sm:inline">Notes ({marks.length})</span></button>
           <button type="button" className={toolButton} onClick={() => { const word = window.getSelection()?.toString().trim(); lookupWord(word || selection?.text || ''); }} title="Dictionary"><BookOpen className="h-4 w-4" /><span className="hidden sm:inline">Dictionary</span></button>
           <a href={document.url} download className={toolButton} aria-label="Download PDF" title="Download"><Download className="h-4 w-4" /></a>
@@ -374,11 +401,11 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
         </div>
       </header>
 
-      <div className="flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#252525] px-2 sm:px-4">
+      <div className="pdf-viewer__toolbar flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#252525] px-2 sm:px-4">
         <div className="flex items-center gap-1">
           <button type="button" className={toolButton} onClick={() => setSidebar((v) => !v)} aria-label="Toggle thumbnails" title="Thumbnails">{sidebar ? <SidebarClose className="h-4 w-4" /> : <SidebarOpen className="h-4 w-4" />}</button>
           <button type="button" className={toolButton} onClick={() => goToPage(page - 1)} disabled={page <= 1} aria-label="Previous page"><ChevronLeft className="h-4 w-4" /></button>
-          <input aria-label="Current page" value={page || ''} onChange={(e) => goToPage(Number(e.target.value))} className="h-7 w-11 rounded border border-white/15 bg-[#151515] text-center text-xs text-white outline-none focus:border-white/50" />
+          <input aria-label="Current page" inputMode="numeric" value={pageInput} onChange={(e) => setPageInput(e.target.value.replace(/\D/g, ''))} onBlur={() => goToPage(Number(pageInput) || page)} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') setPageInput(String(page)); }} className="pdf-viewer__page-input h-7 w-11 rounded border border-white/15 text-center text-xs outline-none" />
           <span className="text-xs text-white/45">/ {pageCount || '—'}</span>
           <button type="button" className={toolButton} onClick={() => goToPage(page + 1)} disabled={page >= pageCount} aria-label="Next page"><ChevronRight className="h-4 w-4" /></button>
         </div>
@@ -397,7 +424,7 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
         </form>
       </div>
 
-      {selection && <div className="z-20 flex shrink-0 flex-wrap items-center justify-center gap-1 border-b border-white/10 bg-[#303030] px-2 py-2">
+      {selection && <div className="pdf-viewer__selection-toolbar z-20 flex shrink-0 flex-wrap items-center justify-center gap-1 border-b border-white/10 bg-[#303030] px-2 py-2">
         <span className="mr-2 max-w-40 truncate text-xs text-white/55" title={selection.text}>{selection.text}</span>
         <button type="button" className={toolButton} onClick={() => addMark('highlight')} title="Highlight selected text"><Highlighter className="h-4 w-4" />Highlight</button>
         <button type="button" className={toolButton} onClick={() => addMark('underline')} title="Underline selected text"><Underline className="h-4 w-4" /></button>
@@ -409,15 +436,16 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
       </div>}
 
       <div className="flex min-h-0 flex-1">
-        {sidebar && <aside className="hidden w-44 shrink-0 overflow-y-auto border-r border-white/10 bg-[#202020] p-3 sm:block" aria-label="Page thumbnails">
+        {sidebar && <aside className="pdf-viewer__sidebar hidden w-44 shrink-0 overflow-y-auto border-r border-white/10 bg-[#202020] p-3 sm:block" aria-label="Page thumbnails">
           {Array.from({ length: pageCount }, (_, i) => <button key={i} type="button" onClick={() => goToPage(i + 1)} className={`mb-3 flex w-full flex-col items-center gap-1 rounded-lg border p-2 transition ${page === i + 1 ? 'border-white/60 bg-white/10' : 'border-transparent hover:bg-white/5'}`}>
             <canvas ref={(node) => { thumbRefs.current[i] = node; }} className="max-h-40 max-w-full bg-white shadow" />
             <span className="text-[10px] text-white/65">{i + 1}</span>
           </button>)}
         </aside>}
-        <main ref={scrollRef} onMouseUp={captureSelection} onTouchEnd={captureSelection} className="min-w-0 flex-1 overflow-auto bg-[#333] px-3 py-6 sm:px-8" aria-label="PDF pages">
+        <main ref={scrollRef} onMouseUp={captureSelection} onTouchEnd={captureSelection} className="pdf-viewer__stage min-w-0 flex-1 overflow-auto bg-[#333] px-3 py-6 sm:px-8" aria-label="PDF pages">
           {loading && <div className="flex h-full items-center justify-center text-sm text-white/60">Loading PDF…</div>}
           {error && <div className="mx-auto mt-12 max-w-lg rounded-xl border border-white/10 bg-[#202020] p-6 text-center"><FileText className="mx-auto mb-3 h-8 w-8 text-white/40" /><h3 className="mb-2 text-sm font-semibold">Unable to open this PDF</h3><p className="text-xs text-white/55">{error}</p><a href={document.url} target="_blank" rel="noreferrer" className="mt-4 inline-block text-xs underline underline-offset-4">Try opening the original file</a></div>}
+          {renderError && <p className="mx-auto mb-4 max-w-lg rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-center text-xs" role="status">Some PDF content could not be rendered: {renderError}</p>}
           {pdf && <div className="mx-auto flex w-fit min-w-full flex-col items-center gap-6">
             {Array.from({ length: pageCount }, (_, i) => <div key={i} ref={(node) => { pageRefs.current[i] = node; }} data-pdf-page={i + 1} className="pdf-page relative shrink-0 bg-white shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
               <canvas ref={(node) => { canvasRefs.current[i] = node; }} className="absolute inset-0" aria-label={`Page ${i + 1}`} />
@@ -429,7 +457,7 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
             </div>)}
           </div>}
         </main>
-        {activePanel && <aside className="w-72 max-w-[80vw] shrink-0 overflow-y-auto border-l border-white/10 bg-[#202020] p-4" aria-label={activePanel === 'notes' ? 'Annotations and notes' : 'Dictionary'}>
+        {activePanel && <aside className="pdf-viewer__sidepanel w-72 max-w-[80vw] shrink-0 overflow-y-auto border-l border-white/10 bg-[#202020] p-4" aria-label={activePanel === 'notes' ? 'Annotations and notes' : 'Dictionary'}>
           <div className="mb-4 flex items-center justify-between"><h3 className="text-sm font-semibold">{activePanel === 'notes' ? 'Annotations & notes' : 'Dictionary'}</h3><button type="button" className={toolButton} onClick={() => setActivePanel(null)} aria-label="Close panel"><X className="h-4 w-4" /></button></div>
           {activePanel === 'notes' ? <div className="space-y-3">
             {marks.length === 0 && <p className="text-xs leading-5 text-white/50">Select text in the document to highlight, underline, strike through, or attach a note. Your marks are saved in this browser for this PDF.</p>}
@@ -455,8 +483,8 @@ export function PdfViewer({ document, onClose }: PdfViewerProps) {
         </aside>}
       </div>
 
-      {noteTarget && <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/60 p-4">
-        <div className="w-full max-w-md rounded-xl border border-white/15 bg-[#202020] p-4 shadow-2xl">
+      {noteTarget && <div className="pdf-viewer__note-backdrop fixed inset-0 z-30 flex items-center justify-center bg-black/60 p-4">
+        <div className="pdf-viewer__note-dialog w-full max-w-md rounded-xl border border-white/15 bg-[#202020] p-4 shadow-2xl">
           <h3 className="mb-2 text-sm font-semibold">Add a note</h3><p className="mb-3 line-clamp-2 text-xs text-white/55">“{noteTarget.text}”</p>
           <textarea value={noteDraft} onChange={(e) => setNoteDraft(e.target.value)} autoFocus rows={4} placeholder="Write your note…" className="w-full resize-y rounded-lg border border-white/15 bg-[#111] p-3 text-sm text-white outline-none focus:border-white/50" />
           <div className="mt-3 flex justify-end gap-2"><button type="button" className={toolButton} onClick={() => setNoteTarget(null)}>Cancel</button><button type="button" disabled={!noteDraft.trim()} className="rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black disabled:opacity-40" onClick={() => { setSelection(noteTarget); addMark('note', noteDraft.trim()); }}>Save note</button></div>

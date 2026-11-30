@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Accessibility, Moon, RotateCcw, Sun, Type, X } from 'lucide-react';
 
 type RangeSettingProps = {
@@ -34,6 +34,7 @@ type Props = { theme: 'dark' | 'light'; onSetTheme: (theme: 'dark' | 'light') =>
 
 export function AccessibilityControls({ theme, onSetTheme }: Props) {
   const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
   const [textScale, setTextScale] = useState(() => readA11ySetting('text-scale', 100));
   const [lineSpacing, setLineSpacing] = useState(() => readA11ySetting('line-spacing', 150));
   const [contrast, setContrast] = useState(() => readA11ySetting('contrast', 0));
@@ -42,6 +43,115 @@ export function AccessibilityControls({ theme, onSetTheme }: Props) {
   const [focusStrength, setFocusStrength] = useState(() => readA11ySetting('focus-strength', 3));
   const [cursorSize, setCursorSize] = useState(() => readA11ySetting('cursor-size', 20));
   const [brightness, setBrightness] = useState(() => readA11ySetting('brightness', 100));
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    left: number;
+    top: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
+
+  const clampPosition = (left: number, top: number) => {
+    const panelHeight = Math.min(480, Math.max(160, window.innerHeight - 112));
+    const panelWidth = Math.min(336, window.innerWidth - 40);
+    const wrapperWidth = open ? panelWidth : 48;
+    const maxLeft = Math.max(16, window.innerWidth - wrapperWidth - 16);
+    const maxTop = Math.max(16, window.innerHeight - (open ? panelHeight + 58 : 64) - 16);
+    return {
+      left: Math.min(maxLeft, Math.max(16, left)),
+      top: Math.min(maxTop, Math.max(16, top)),
+    };
+  };
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('sajid-a11y-position');
+      if (saved) {
+        const parsed = JSON.parse(saved) as { left?: unknown; top?: unknown };
+        if (typeof parsed.left === 'number' && typeof parsed.top === 'number') {
+          setPosition(clampPosition(parsed.left, parsed.top));
+        }
+      }
+    } catch {
+      // Use the default bottom-right position when saved coordinates are unavailable.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!position) return;
+    const next = clampPosition(position.left, position.top);
+    if (next.left !== position.left || next.top !== position.top) setPosition(next);
+  }, [open]);
+
+  useEffect(() => {
+    const keepOnScreen = () => {
+      setPosition((current) => current && clampPosition(current.left, current.top));
+    };
+    window.addEventListener('resize', keepOnScreen);
+    return () => window.removeEventListener('resize', keepOnScreen);
+  }, [open]);
+
+  useEffect(() => {
+    if (!position) return;
+    try {
+      localStorage.setItem('sajid-a11y-position', JSON.stringify(position));
+    } catch {
+      // The control remains movable for the current session when storage is unavailable.
+    }
+  }, [position]);
+
+  const startDrag = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.button !== 0 || !wrapperRef.current) return;
+    const targetButton = event.target instanceof Element ? event.target.closest('button') : null;
+    if (targetButton && targetButton !== event.currentTarget) return;
+    const rect = wrapperRef.current.getBoundingClientRect();
+    const left = position?.left ?? rect.left;
+    const top = position?.top ?? rect.top;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      left,
+      top,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const moveDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+    drag.moved = true;
+    setPosition(clampPosition(drag.left + dx, drag.top + dy));
+  };
+
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (drag.moved) suppressClickRef.current = true;
+    dragRef.current = null;
+  };
+
+  const moveWithKeyboard = (event: React.KeyboardEvent<HTMLElement>) => {
+    const directions: Record<string, [number, number]> = {
+      ArrowLeft: [-10, 0],
+      ArrowRight: [10, 0],
+      ArrowUp: [0, -10],
+      ArrowDown: [0, 10],
+    };
+    const direction = directions[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const rect = wrapperRef.current?.getBoundingClientRect();
+    const current = position ?? (rect ? { left: rect.left, top: rect.top } : null);
+    if (current) setPosition(clampPosition(current.left + direction[0], current.top + direction[1]));
+  };
 
   useEffect(() => {
     const settings = { textScale, lineSpacing, contrast, linkStyle, motion, focusStrength, cursorSize, brightness };
@@ -85,12 +195,27 @@ export function AccessibilityControls({ theme, onSetTheme }: Props) {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[9999] isolate flex flex-col items-end">
+    <div
+      ref={wrapperRef}
+      onPointerMove={moveDrag}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      className={`fixed z-[9999] isolate flex flex-col items-end ${position ? '' : 'bottom-5 right-5'}`}
+      style={position ? { left: position.left, top: position.top } : undefined}
+    >
       {open && (
         <section id="portfolio-accessibility-panel" aria-label="Accessibility and display settings"
           data-theme={theme} className="portfolio-a11y-panel mb-2.5 h-[min(30rem,calc(100dvh-7rem))] w-[min(21rem,calc(100vw-2.5rem))] overflow-y-auto rounded-2xl border p-3 shadow-2xl bg-black/95 backdrop-blur-xl">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold tracking-wide">Accessibility</h2>
+            <h2
+              className="portfolio-a11y-drag-handle flex-1 touch-none text-sm font-bold tracking-wide"
+              onPointerDown={startDrag}
+              onKeyDown={moveWithKeyboard}
+              tabIndex={0}
+              aria-label="Accessibility panel. Drag or use arrow keys to move."
+            >
+              Accessibility
+            </h2>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close accessibility settings"
               className="portfolio-a11y-close rounded-lg p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"><X size={17} aria-hidden="true" /></button>
           </div>
@@ -124,7 +249,17 @@ export function AccessibilityControls({ theme, onSetTheme }: Props) {
         </section>
       )}
       <button type="button" aria-label="Open accessibility settings" aria-expanded={open} aria-controls="portfolio-accessibility-panel"
-        onClick={() => setOpen(value => !value)} className={`portfolio-a11y-trigger flex h-12 w-12 items-center justify-center rounded-full shadow-xl transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white ${theme === "dark" ? "bg-black text-white border border-white" : "bg-white text-black border border-black"}`}>
+        onPointerDown={startDrag}
+        onKeyDown={moveWithKeyboard}
+        onClick={(event) => {
+          if (suppressClickRef.current) {
+            suppressClickRef.current = false;
+            event.preventDefault();
+            return;
+          }
+          setOpen((value) => !value);
+        }}
+        className={`portfolio-a11y-trigger portfolio-a11y-drag-handle flex h-12 w-12 touch-none items-center justify-center rounded-full shadow-xl transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white ${theme === "dark" ? "bg-black text-white border border-white" : "bg-white text-black border border-black"}`}>
         <Accessibility size={23} aria-hidden="true" />
       </button>
     </div>

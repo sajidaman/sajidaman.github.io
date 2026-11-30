@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import type {
   ArchiveItem,
-  PhotoFrame,
   ProjectItem,
   PublicationItem,
 } from '../types/portfolio';
@@ -64,7 +63,6 @@ function ModalShell({
     </div>
   );
 }
-
 export function ProjectDetailModal({
   project,
   onClose,
@@ -251,37 +249,6 @@ export function ArchiveDetailModal({
           {item.excerpt}
         </p>
       </div>
-    </ModalShell>
-  );
-}
-
-export function PhotoLightboxModal({
-  frame,
-  onClose,
-}: {
-  frame: PhotoFrame | null;
-  onClose: () => void;
-}) {
-  if (!frame) return null;
-
-  return (
-    <ModalShell
-      title={frame.title}
-      subtitle={`${frame.location} · ${frame.year}`}
-      onClose={onClose}
-    >
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
-        <MonochromeImage
-          src={frame.image}
-          alt={frame.alt}
-          className="max-h-[60vh] w-full object-contain"
-        />
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#86868B]">
-        <span>{frame.camera} · {frame.film}</span>
-        <span className="font-mono tabular-nums text-zinc-300">{frame.exposure}</span>
-      </div>
-      <p className="mt-3 text-sm leading-relaxed text-zinc-300">{frame.caption}</p>
     </ModalShell>
   );
 }

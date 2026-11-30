@@ -430,7 +430,64 @@ html[data-theme="dark"] .portfolio-a11y-trigger {
 
 
 /* Selectable PDF text and persistent reader annotations. */
-.pdf-viewer { color-scheme: dark; }
+.pdf-viewer {
+  --pdf-bg: #17191d;
+  --pdf-stage: #292c32;
+  --pdf-surface: #202329;
+  --pdf-toolbar: #252930;
+  --pdf-border: rgba(255,255,255,.12);
+  --pdf-text: #f5f5f7;
+  --pdf-muted: #a1a1aa;
+  background: var(--pdf-bg);
+  color: var(--pdf-text);
+  color-scheme: dark;
+}
+.pdf-viewer[data-theme="light"] {
+  --pdf-bg: #f7f8fa;
+  --pdf-stage: #e9edf1;
+  --pdf-surface: #ffffff;
+  --pdf-toolbar: #f1f3f5;
+  --pdf-border: #dfe3e8;
+  --pdf-text: #202329;
+  --pdf-muted: #646b75;
+  color-scheme: light;
+}
+.pdf-viewer__toolbar,
+.pdf-viewer__selection-toolbar,
+.pdf-viewer > header,
+.pdf-viewer > footer,
+.pdf-viewer__sidebar,
+.pdf-viewer__sidepanel,
+.pdf-viewer__note-dialog {
+  color: var(--pdf-text) !important;
+  background: var(--pdf-surface) !important;
+  border-color: var(--pdf-border) !important;
+}
+.pdf-viewer__toolbar,
+.pdf-viewer__selection-toolbar,
+.pdf-viewer > header,
+.pdf-viewer > footer { background: var(--pdf-toolbar) !important; }
+.pdf-viewer__stage { background: var(--pdf-stage) !important; }
+.pdf-viewer__note-backdrop { background: rgba(0,0,0,.58); }
+.pdf-viewer button,
+.pdf-viewer a { color: var(--pdf-muted); }
+.pdf-viewer button:hover,
+.pdf-viewer a:hover { color: var(--pdf-text); background-color: color-mix(in srgb, var(--pdf-text) 8%, transparent); }
+.pdf-viewer [class*="text-white/"],
+.pdf-viewer [class*="text-zinc-"] { color: var(--pdf-muted) !important; }
+.pdf-viewer input:not([type="range"]),
+.pdf-viewer textarea {
+  color: var(--pdf-text) !important;
+  background-color: var(--pdf-bg) !important;
+  border-color: var(--pdf-border) !important;
+}
+.pdf-viewer input::placeholder,
+.pdf-viewer textarea::placeholder { color: var(--pdf-muted) !important; }
+.pdf-viewer__page-input { width: 2.75rem; }
+.pdf-viewer__sidepanel article { border-color: var(--pdf-border) !important; }
+.pdf-viewer__sidepanel input + button { color: #111827; }
+.pdf-viewer__sidebar canvas { background: #fff !important; }
+.pdf-viewer .pdf-page { background: #fff !important; }
 .pdf-page { position: relative; overflow: hidden; }
 .pdf-text-layer {
   z-index: 2;
@@ -479,8 +536,17 @@ html[data-theme="dark"] .portfolio-a11y-trigger {
   box-shadow: 0 1px 5px rgba(0,0,0,.35);
 }
 @media print {
-  .pdf-viewer header, .pdf-viewer > div:first-of-type, .pdf-viewer aside, .pdf-viewer footer { display: none !important; }
-  .pdf-viewer main { overflow: visible !important; background: white !important; }
+  body.pdf-printing #root > div > :not(.pdf-viewer) { display: none !important; }
+  .pdf-viewer { position: static !important; inset: auto !important; display: block !important; overflow: visible !important; background: white !important; color: black !important; }
+  .pdf-viewer header,
+  .pdf-viewer__toolbar,
+  .pdf-viewer__selection-toolbar,
+  .pdf-viewer__sidebar,
+  .pdf-viewer__sidepanel,
+  .pdf-viewer__note-backdrop,
+  .pdf-viewer footer { display: none !important; }
+  .pdf-viewer__stage { display: block !important; overflow: visible !important; padding: 0 !important; background: white !important; }
+  .pdf-viewer__stage > div { display: block !important; width: auto !important; min-width: 0 !important; }
   .pdf-viewer .pdf-page { break-after: page; box-shadow: none !important; }
 }
 
@@ -776,4 +842,16 @@ html[data-theme="light"] .site-navbar .site-navbar__mobile-link:hover {
 html[data-theme="light"] .site-navbar .site-navbar__mobile-link--active {
   color: #ffffff;
   background-color: #17191d;
+}
+
+/* Keyboard and pointer affordances for repositionable accessibility controls. */
+.portfolio-a11y-drag-handle {
+  cursor: grab !important;
+  touch-action: none;
+  user-select: none;
+}
+.portfolio-a11y-drag-handle:active { cursor: grabbing !important; }
+.portfolio-a11y-drag-handle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }

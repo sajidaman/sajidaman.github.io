@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import {
   ArchiveDetailModal,
-  PhotoLightboxModal,
   ProjectDetailModal,
 } from './components/Modals';
 import { Navbar } from './components/Navbar';
 import { AccessibilityControls } from './components/AccessibilityControls';
 import { PdfViewer, type PdfDocument } from './components/PdfViewer';
+import { MediaViewer, type MediaDocument } from './components/MediaViewer';
 import { AboutPage } from './pages/AboutPage';
 import { ArchivePage } from './pages/ArchivePage';
 import { AwardsPage } from './pages/AwardsPage';
@@ -21,7 +21,6 @@ import { PublicationPage } from './pages/PublicationPage';
 import type {
   ArchiveItem,
   PageId,
-  PhotoFrame,
   ProjectItem,
 } from './types/portfolio';
 import {
@@ -45,8 +44,8 @@ export default function App() {
   );
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedArchive, setSelectedArchive] = useState<ArchiveItem | null>(null);
-  const [selectedPhoto, setSelectedPhoto] = useState<PhotoFrame | null>(null);
   const [activePdf, setActivePdf] = useState<PdfDocument | null>(null);
+  const [activeMedia, setActiveMedia] = useState<MediaDocument | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -121,7 +120,27 @@ export default function App() {
         {currentPage === 'projects' && (
           <ProjectsPage onSelectProject={setSelectedProject} />
         )}
-        {currentPage === 'fun' && <FunPage onSelectPhoto={setSelectedPhoto} />}
+        {currentPage === 'fun' && (
+          <FunPage
+            onSelectPhoto={(photo) =>
+              setActiveMedia({
+                type: 'image',
+                title: photo.title,
+                url: photo.image,
+                alt: photo.alt,
+                description: `${photo.location} · ${photo.year}`,
+              })
+            }
+            onSelectVideo={() =>
+              setActiveMedia({
+                type: 'video',
+                title: 'Space video',
+                url: '/space.mp4',
+                description: 'Portfolio video',
+              })
+            }
+          />
+        )}
         {currentPage === 'contact' && <ContactPage />}
       </main>
 
@@ -135,13 +154,20 @@ export default function App() {
         item={selectedArchive}
         onClose={() => setSelectedArchive(null)}
       />
-      <PhotoLightboxModal
-        frame={selectedPhoto}
-        onClose={() => setSelectedPhoto(null)}
-      />
       </div>
       <AccessibilityControls theme={theme} onSetTheme={setTheme} />
-      <PdfViewer document={activePdf} onClose={() => setActivePdf(null)} />
+      <PdfViewer
+        document={activePdf}
+        theme={theme}
+        onSetTheme={setTheme}
+        onClose={() => setActivePdf(null)}
+      />
+      <MediaViewer
+        media={activeMedia}
+        theme={theme}
+        onSetTheme={setTheme}
+        onClose={() => setActiveMedia(null)}
+      />
     </div>
   );
 }
