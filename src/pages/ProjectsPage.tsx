@@ -24,6 +24,53 @@ export function ProjectsPage(_props: ProjectsPageProps) {
           SPHEREx mission data, combining AI-driven analysis, object detection,
           and a sky atlas to explore the universe in infrared.
         </p>
+
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+          <a
+            href="https://sferavis.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-neutral-300 transition-colors hover:text-white"
+          >
+            Live website
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              className="h-4 w-4"
+            >
+              <path
+                d="M9 2h5v5M14 2 7 9M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/sajidaman/sferavis"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-neutral-300 transition-colors hover:text-white"
+          >
+            GitHub repository
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              className="h-4 w-4"
+            >
+              <path
+                d="M9 2h5v5M14 2 7 9M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
       </article>
     </section>
   );
