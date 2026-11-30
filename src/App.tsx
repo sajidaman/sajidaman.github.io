@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
+import AOS from 'aos';
 import {
   ArchiveDetailModal,
   ProjectDetailModal,
@@ -48,14 +49,11 @@ export default function App() {
   const [activeMedia, setActiveMedia] = useState<MediaDocument | null>(null);
 
   useEffect(() => {
-    // Initialize AOS for scroll animations
-    if (typeof AOS !== 'undefined') {
-      AOS.init({
-        duration: 600,
-        once: true,
-        easing: 'ease-out',
-      });
-    }
+    AOS.init({
+      duration: 600,
+      once: true,
+      easing: 'ease-out',
+    });
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     try {
