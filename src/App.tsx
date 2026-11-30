@@ -132,18 +132,7 @@ export default function App() {
         {currentPage === 'projects' && (
           <ProjectsPage onSelectProject={setSelectedProject} />
         )}
-        {currentPage === 'fun' && (
-          <FunPage
-            onOpenLocalFile={(file, type) =>
-              setActiveMedia({
-                type,
-                title: file.name,
-                url: URL.createObjectURL(file),
-                description: 'Opened from your device',
-              })
-            }
-          />
-        )}
+        {currentPage === 'fun' && <FunPage />}
         {currentPage === 'contact' && <ContactPage />}
       </main>
 
