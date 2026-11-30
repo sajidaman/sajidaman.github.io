@@ -903,3 +903,34 @@ html[data-theme="light"] .projects-page ::selection {
   color: #111827;
   -webkit-text-fill-color: #111827;
 }
+
+
+/* Theme-aware rocket cursor: light artwork on dark surfaces, dark artwork on light. */
+html[data-theme="dark"] {
+  cursor: url('/rocket-cursor.svg') 19 4, auto;
+}
+html[data-theme="dark"] a,
+html[data-theme="dark"] button,
+html[data-theme="dark"] [role="button"] {
+  cursor: url('/rocket-cursor.svg') 19 4, pointer;
+}
+html[data-theme="light"] {
+  cursor: url('/rocket-cursor-dark.svg') 19 4, auto;
+}
+html[data-theme="light"] a,
+html[data-theme="light"] button,
+html[data-theme="light"] [role="button"] {
+  cursor: url('/rocket-cursor-dark.svg') 19 4, pointer;
+}
+
+/* High-contrast text selection: invert the foreground against a solid theme color. */
+html[data-theme="dark"] ::selection {
+  background: #ffffff;
+  color: #000000;
+  -webkit-text-fill-color: #000000;
+}
+html[data-theme="light"] ::selection {
+  background: #000000;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}
