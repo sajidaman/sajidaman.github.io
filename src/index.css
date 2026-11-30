@@ -1034,3 +1034,21 @@ html[data-theme="light"] ::-moz-selection {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* Keep primary dark buttons readable in light mode: white labels and icons. */
+html[data-theme="light"] .site-navbar .site-navbar__resume,
+html[data-theme="light"] .site-navbar .site-navbar__resume:hover,
+html[data-theme="light"] a[data-resume-cta="true"],
+html[data-theme="light"] a[data-resume-cta="true"]:hover,
+html[data-theme="light"] .contact-page button[type="submit"],
+html[data-theme="light"] .contact-page button[type="submit"]:hover {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="light"] .site-navbar .site-navbar__resume *,
+html[data-theme="light"] a[data-resume-cta="true"] *,
+html[data-theme="light"] .contact-page button[type="submit"] * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  stroke: #ffffff !important;
+}
