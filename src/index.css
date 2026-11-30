@@ -12,7 +12,7 @@
     background-color: #000000;
     color: #f5f5f7;
     scroll-behavior: smooth;
-    cursor: url('/rocket-cursor.svg') 3 3, auto;
+    cursor: url('/rocket-cursor.svg') 19 4, auto;
   }
 
   body {
@@ -25,7 +25,7 @@
   html[data-theme] a,
   html[data-theme] button,
   html[data-theme] [role="button"] {
-    cursor: url('/rocket-cursor.svg') 3 3, pointer;
+    cursor: url('/rocket-cursor.svg') 19 4, pointer;
   }
 
   html[data-theme] input,
@@ -511,6 +511,22 @@ html[data-theme="light"] .contact-page input:focus,
 html[data-theme="light"] .contact-page textarea:focus {
   border-color: #555d68;
   background-color: #ffffff;
+}
+html[data-theme="light"] .contact-page .contact-page__copy-input {
+  color: #202329;
+  background-color: transparent;
+  border-color: transparent;
+}
+html[data-theme="light"] .contact-page .contact-page__copy-button {
+  color: #555d68;
+  border-color: #dfe3e8;
+}
+html[data-theme="light"] .contact-page .contact-page__copy-button:hover {
+  color: #202329;
+  background-color: rgba(25, 32, 42, 0.06);
+}
+html[data-theme="light"] .contact-page .contact-page__copy-error {
+  color: #9f1239;
 }
 html[data-theme="light"] .contact-page button[type="submit"] {
   background-color: #202329;
