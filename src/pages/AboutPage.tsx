@@ -25,23 +25,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         About
       </h1>
 
-      <div className="mt-12 grid gap-12 md:grid-cols-[2fr_1fr]">
-        <div className="space-y-6 leading-8 text-neutral-300">
-          <p>
-            I am a science student at Notre Dame College in Dhaka, Bangladesh.
-            My interests include physics, astronomy, astronautics, and the
-            engineering of space.
-          </p>
-          <p>
-            My resume reflects involvement in astronomy and academic
-            competitions, school club leadership, debate, writing, and
-            scientific presentations. I am interested in continuing to explore
-            aerospace engineering, spacecraft systems, and the scientific ideas
-            behind them.
-          </p>
-        </div>
-
-        <aside className="border-l border-neutral-800 pl-6">
+      <div className="mt-12 max-w-2xl">
+        <aside>
           <h2 className="text-lg font-medium">Education</h2>
           <div className="mt-5 space-y-5 text-sm leading-6">
             <div>
