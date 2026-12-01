@@ -172,17 +172,6 @@ export function Navbar({
                 </a>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenPdf();
-              }}
-              className="site-navbar__mobile-link flex min-h-11 w-full items-center gap-3 rounded-xl px-4 py-2.5 text-left text-sm font-medium transition-colors"
-            >
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              Resume
-            </button>
           </div>
         </nav>
       )}
