@@ -6,16 +6,9 @@ export function ExperiencePage() {
       className="mx-auto min-h-[70vh] max-w-5xl px-6 py-20 md:px-10"
       aria-labelledby="experience-heading"
     >
-      <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-        Leadership
-      </p>
-      <h1 id="experience-heading" className="mt-4 text-4xl font-semibold md:text-5xl">
+      <h1 id="experience-heading" className="text-4xl font-semibold md:text-5xl">
         Experience
       </h1>
-      <p className="mt-6 max-w-2xl leading-7 text-neutral-400">
-        School club leadership focused on organizing events, supporting teams, and
-        bringing students together.
-      </p>
 
       <div className="mt-12 space-y-8">
         {EXPERIENCES.map((experience) => (
