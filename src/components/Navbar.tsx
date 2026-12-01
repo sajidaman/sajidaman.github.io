@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
-  Menu,
   Moon,
   Sun,
   X,
@@ -139,7 +138,10 @@ export function Navbar({
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <span aria-hidden="true" className="flex w-[18px] flex-col gap-[5px]">
+                <span className="h-px w-full bg-current" />
+                <span className="h-px w-full bg-current" />
+              </span>
             )}
           </button>
         </div>
