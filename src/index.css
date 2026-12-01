@@ -788,6 +788,7 @@ html[data-theme="light"] .site-navbar {
 .site-navbar--scrolled .site-navbar__resume {
   padding-inline: 0.875rem;
 }
+  display: none !important;
 @media (min-width: 1024px) {
   .site-navbar--scrolled {
     width: fit-content;
