@@ -1,17 +1,17 @@
 export function ArchivePage() {
   return (
     <section
-      className="archive-page mx-auto min-h-[70vh] max-w-5xl px-6 py-20 md:px-10"
+      className="archive-page mx-auto flex min-h-[70vh] w-full max-w-5xl flex-col items-start px-6 py-20 text-left md:px-10"
       aria-labelledby="archive-heading"
     >
       <h1
         id="archive-heading"
-        className="mt-4 text-left text-4xl font-semibold md:text-5xl"
+        className="mt-4 self-start text-left text-4xl font-semibold md:text-5xl"
       >
         Archive
       </h1>
 
-      <p className="mt-4 text-left font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
+      <p className="mt-4 self-start text-left font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
         Coming Soon
       </p>
     </section>
