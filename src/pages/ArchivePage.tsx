@@ -6,12 +6,12 @@ export function ArchivePage() {
     >
       <h1
         id="archive-heading"
-        className="mt-4 text-right text-4xl font-semibold md:text-5xl"
+        className="mt-4 text-left text-4xl font-semibold md:text-5xl"
       >
         Archive
       </h1>
 
-      <p className="mt-24 text-center font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
+      <p className="mt-4 text-left font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
         Coming Soon
       </p>
     </section>
