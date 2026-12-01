@@ -194,6 +194,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'President',
     organization: 'Shamsul Hoque Khan School and College Nutrition Club',
     location: 'Dhaka, Bangladesh',
+    period: '2025–2026',
     category: 'Leadership',
     summary:
       'Led a 35-member executive team and organized student programs focused on health and nutrition.',
