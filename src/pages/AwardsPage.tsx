@@ -1,5 +1,11 @@
 import { AWARDS } from '../data/portfolioData';
 
+const CHRONOLOGICAL_AWARDS = [...AWARDS].sort((a, b) => {
+  const yearA = a.year ? Number(a.year) : Number.NEGATIVE_INFINITY;
+  const yearB = b.year ? Number(b.year) : Number.NEGATIVE_INFINITY;
+  return yearB - yearA;
+});
+
 export function AwardsPage() {
   return (
     <section
@@ -11,7 +17,7 @@ export function AwardsPage() {
       </h1>
 
       <ul className="mt-12">
-        {AWARDS.map((award) => (
+        {CHRONOLOGICAL_AWARDS.map((award) => (
           <li
             key={award.id}
             className="border-b border-white/15 py-6 first:border-t"
