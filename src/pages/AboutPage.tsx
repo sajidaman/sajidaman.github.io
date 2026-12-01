@@ -21,9 +21,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       className="mx-auto max-w-5xl px-6 py-20 md:px-10"
       aria-labelledby="about-heading"
     >
-      <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-        Profile
-      </p>
       <h1 id="about-heading" className="mt-4 text-4xl font-semibold md:text-5xl">
         About
       </h1>
