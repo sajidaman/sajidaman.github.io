@@ -91,7 +91,7 @@ export default function App() {
     const pageMeta = PAGE_DEFINITIONS.find((p) => p.id === currentPage);
     document.title =
       currentPage === 'home'
-        ? 'Sajid Aman — Academic Portfolio'
+        ? 'Sajid Aman'
         : `${pageMeta?.label ?? (currentPage === 'news' ? 'News' : 'Portfolio')} · Sajid Aman`;
   }, [currentPage]);
 
