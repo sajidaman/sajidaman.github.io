@@ -786,8 +786,21 @@ html[data-theme="light"] .site-navbar {
   padding-inline: 0.5rem;
 }
 .site-navbar--scrolled .site-navbar__resume {
-  display: none !important;
+  display: inline-flex !important;
   padding-inline: 0.875rem;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.site-navbar--scrolled .site-navbar__resume *,
+.site-navbar--scrolled .site-navbar__resume svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.site-navbar--scrolled .site-navbar__resume:hover {
+  background-color: #222222 !important;
 }
 @media (min-width: 1024px) {
   .site-navbar--scrolled {
