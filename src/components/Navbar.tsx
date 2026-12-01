@@ -97,7 +97,7 @@ export function Navbar({
 
         <nav
           aria-label="Portfolio pages"
-          className="site-navbar__links hidden min-w-0 flex-1 items-center justify-center gap-x-1 overflow-x-auto py-2 lg:flex xl:gap-x-2"
+          className="site-navbar__links min-w-0 flex-1 items-center justify-center gap-x-1 overflow-x-auto py-2 xl:gap-x-2"
         >
           {PAGE_DEFINITIONS.map(renderPageLink)}
         </nav>
@@ -133,7 +133,7 @@ export function Navbar({
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-portfolio-navigation"
-            className="site-navbar__menu inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 lg:hidden"
+            className="site-navbar__menu h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -151,7 +151,7 @@ export function Navbar({
         <nav
           id="mobile-portfolio-navigation"
           aria-label="Mobile portfolio pages"
-          className="site-navbar__mobile border-t px-4 py-3 sm:px-5 lg:hidden"
+          className="site-navbar__mobile border-t px-4 py-3 sm:px-5"
         >
           <div className="grid gap-1">
             {PAGE_DEFINITIONS.map((page) => {
