@@ -217,6 +217,24 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Supported the planning and smooth execution of club activities.',
     ],
   },
+  {
+    id: 'ndesc-organizer',
+    role: 'Organizer',
+    organization: 'Notre Dame College Eco and Space Club',
+    location: 'Dhaka, Bangladesh',
+    category: 'Leadership',
+    summary: '',
+    highlights: [],
+  },
+  {
+    id: 'ndmc-organizer',
+    role: 'Organizer',
+    organization: 'Notre Dame College Math Club',
+    location: 'Dhaka, Bangladesh',
+    category: 'Leadership',
+    summary: '',
+    highlights: [],
+  },
 ];
 
 export const AWARDS: AwardItem[] = [
