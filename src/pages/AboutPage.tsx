@@ -78,13 +78,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </aside>
       </div>
 
-      <button
-        type="button"
-        onClick={() => onNavigate('projects')}
-        className="mt-12 border border-neutral-700 px-5 py-3 text-sm hover:border-white"
-      >
-        Explore projects ↗
-      </button>
     </section>
   );
 }
