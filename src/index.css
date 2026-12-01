@@ -786,9 +786,9 @@ html[data-theme="light"] .site-navbar {
   padding-inline: 0.5rem;
 }
 .site-navbar--scrolled .site-navbar__resume {
+  display: none !important;
   padding-inline: 0.875rem;
 }
-  display: none !important;
 @media (min-width: 1024px) {
   .site-navbar--scrolled {
     width: fit-content;
@@ -796,8 +796,26 @@ html[data-theme="light"] .site-navbar {
   }
 }
 
-/* On desktop, the compact scrolled navbar uses the same expandable page list as mobile. */
+/* Explicit navbar states: desktop links when expanded, hamburger when compact. */
+.site-navbar__menu {
+  display: inline-flex;
+}
+.site-navbar__links {
+  display: none;
+}
+.site-navbar__mobile {
+  display: block;
+}
 @media (min-width: 1024px) {
+  .site-navbar:not(.site-navbar--scrolled) .site-navbar__links {
+    display: flex;
+  }
+  .site-navbar:not(.site-navbar--scrolled) .site-navbar__menu {
+    display: none;
+  }
+  .site-navbar:not(.site-navbar--scrolled) .site-navbar__mobile {
+    display: none;
+  }
   .site-navbar--scrolled .site-navbar__links {
     display: none;
   }
