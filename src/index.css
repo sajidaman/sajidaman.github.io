@@ -794,6 +794,20 @@ html[data-theme="light"] .site-navbar {
     max-width: calc(100vw - 32px);
   }
 }
+
+/* On desktop, the compact scrolled navbar uses the same expandable page list as mobile. */
+@media (min-width: 1024px) {
+  .site-navbar--scrolled .site-navbar__links {
+    display: none;
+  }
+  .site-navbar--scrolled .site-navbar__menu {
+    display: inline-flex;
+  }
+  .site-navbar--scrolled .site-navbar__mobile {
+    display: block;
+    min-width: 18rem;
+  }
+}
 html[data-theme="dark"] .site-navbar.site-navbar--scrolled {
   background: rgba(16, 17, 20, 0.84);
   border-color: rgba(255, 255, 255, 0.22);
