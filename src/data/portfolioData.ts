@@ -190,6 +190,24 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: 'ndesc-organizer',
+    role: 'Organizer',
+    organization: 'Notre Dame College Eco and Space Club',
+    location: 'Dhaka, Bangladesh',
+    category: 'Leadership',
+    summary: '',
+    highlights: [],
+  },
+  {
+    id: 'ndmc-organizer',
+    role: 'Organizer',
+    organization: 'Notre Dame College Math Club',
+    location: 'Dhaka, Bangladesh',
+    category: 'Leadership',
+    summary: '',
+    highlights: [],
+  },
+  {
     id: 'nutrition-club-president',
     role: 'President',
     organization: 'Shamsul Hoque Khan School and College Nutrition Club',
@@ -216,24 +234,6 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Managed communication among executive members, volunteers, and external partners.',
       'Supported the planning and smooth execution of club activities.',
     ],
-  },
-  {
-    id: 'ndesc-organizer',
-    role: 'Organizer',
-    organization: 'Notre Dame College Eco and Space Club',
-    location: 'Dhaka, Bangladesh',
-    category: 'Leadership',
-    summary: '',
-    highlights: [],
-  },
-  {
-    id: 'ndmc-organizer',
-    role: 'Organizer',
-    organization: 'Notre Dame College Math Club',
-    location: 'Dhaka, Bangladesh',
-    category: 'Leadership',
-    summary: '',
-    highlights: [],
   },
 ];
 
